@@ -239,6 +239,159 @@ input, select, textarea {
   line-height: 1.2;
 }
 
+.daily-book-card {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 24px;
+  padding: 24px;
+  margin-bottom: 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.daily-book-art {
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border-radius: var(--radius-md);
+  background: var(--primary-light);
+  color: var(--primary-hover);
+}
+
+.daily-book-art span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.daily-book-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.daily-book-heading,
+.daily-book-details {
+  width: 100%;
+}
+
+.daily-book-eyebrow {
+  margin-bottom: 3px;
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.daily-book-heading h2 {
+  color: var(--text-main);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.daily-book-details {
+  display: grid;
+  gap: 16px;
+}
+
+.daily-book-main h3 {
+  overflow-wrap: anywhere;
+  color: var(--text-main);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.daily-book-main p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.daily-book-metadata {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.daily-book-metadata dt {
+  margin-bottom: 3px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.daily-book-metadata dd {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-wrap: anywhere;
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.daily-book-metadata .daily-book-available {
+  color: var(--primary);
+}
+
+.daily-book-metadata .daily-book-unavailable {
+  color: var(--danger);
+}
+
+.daily-book-action {
+  margin-top: auto;
+}
+
+.daily-book-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.daily-book-message,
+.daily-book-message-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.daily-book-message-block {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .daily-book-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .daily-book-art {
+    min-height: 88px;
+    flex-direction: row;
+  }
+
+  .daily-book-metadata {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .daily-book-metadata > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .daily-book-action {
+    width: 100%;
+  }
+}
+
 .stat-title {
   font-size: 0.85rem;
   color: var(--text-muted);

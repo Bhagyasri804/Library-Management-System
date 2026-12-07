@@ -1,8 +1,51 @@
-import React from 'react';
-import { BookMarked, BookOpen, AlertTriangle, DollarSign, Clock, ArrowRight, CheckCircle2 } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { BookMarked, BookOpen, AlertTriangle, DollarSign, Clock, ArrowRight, CheckCircle2, RefreshCw } from 'lucide-react';
+import { api } from '../../services/api';
 import CurrentDate from '../CurrentDate';
 
+function chooseRandomBook(books, excludedBookId) {
+  const alternatives = books.filter((book) => book.id !== excludedBookId);
+  const choices = alternatives.length > 0 ? alternatives : books;
+  return choices[Math.floor(Math.random() * choices.length)] || null;
+}
+
 export default function StudentOverview({ stats, loading, onNavigate }) {
+  const [books, setBooks] = useState([]);
+  const [featuredBook, setFeaturedBook] = useState(null);
+  const [bookLoading, setBookLoading] = useState(true);
+  const [bookError, setBookError] = useState(false);
+  const [catalogReload, setCatalogReload] = useState(0);
+
+  useEffect(() => {
+    let isActive = true;
+
+    const fetchBooks = async () => {
+      setBookLoading(true);
+      setBookError(false);
+      try {
+        const data = await api.getStudentBooks();
+        if (isActive) {
+          const catalog = Array.isArray(data) ? data : [];
+          setBooks(catalog);
+          setFeaturedBook(chooseRandomBook(catalog));
+        }
+      } catch {
+        if (isActive) {
+          setBooks([]);
+          setFeaturedBook(null);
+          setBookError(true);
+        }
+      } finally {
+        if (isActive) setBookLoading(false);
+      }
+    };
+
+    fetchBooks();
+    return () => {
+      isActive = false;
+    };
+  }, [catalogReload]);
+
   if (loading) {
     return (
       <div className="section-container">
@@ -105,6 +148,72 @@ export default function StudentOverview({ stats, loading, onNavigate }) {
           </button>
         </div>
       </div>
+
+      <section className="daily-book-card" aria-labelledby="daily-book-heading" aria-live="polite">
+        <div className="daily-book-art" aria-hidden="true">
+          <BookOpen size={42} strokeWidth={1.6} />
+          <span>DAILY PICK</span>
+        </div>
+        <div className="daily-book-content">
+          <div className="daily-book-heading">
+            <div>
+              <p className="daily-book-eyebrow">A title picked from the collection</p>
+              <h2 id="daily-book-heading">Random Book of the Day</h2>
+            </div>
+          </div>
+
+          {bookLoading ? (
+            <p className="daily-book-message" role="status">
+              <RefreshCw size={17} className="spin" /> Selecting a book...
+            </p>
+          ) : bookError ? (
+            <div className="daily-book-message-block">
+              <p className="daily-book-message">Today's book could not be loaded.</p>
+              <button className="btn btn-secondary" onClick={() => setCatalogReload((previous) => previous + 1)}>
+                <RefreshCw size={16} />
+                <span>Try Again</span>
+              </button>
+            </div>
+          ) : !featuredBook ? (
+            <p className="daily-book-message">No books are available in the catalog yet.</p>
+          ) : (
+            <>
+              <div className="daily-book-details">
+                <div className="daily-book-main">
+                  <h3>{featuredBook.title}</h3>
+                  <p>by {featuredBook.author}</p>
+                </div>
+                <dl className="daily-book-metadata">
+                  <div>
+                    <dt>Category</dt>
+                    <dd>{featuredBook.categoryName || 'Uncategorized'}</dd>
+                  </div>
+                  <div>
+                    <dt>ISBN</dt>
+                    <dd>{featuredBook.isbn}</dd>
+                  </div>
+                  <div>
+                    <dt>Availability</dt>
+                    <dd className={featuredBook.availableCopies > 0 ? 'daily-book-available' : 'daily-book-unavailable'}>
+                      {featuredBook.availableCopies > 0 ? <CheckCircle2 size={15} /> : <AlertTriangle size={15} />}
+                      {featuredBook.availableCopies > 0 ? 'Available to borrow' : 'Currently unavailable'}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+              <button
+                className="btn btn-primary daily-book-action"
+                onClick={() => setFeaturedBook(chooseRandomBook(books, featuredBook.id))}
+                disabled={books.length < 2}
+                title={books.length < 2 ? 'Add more books to discover another title' : undefined}
+              >
+                <RefreshCw size={16} />
+                <span>Discover Another Book</span>
+              </button>
+            </>
+          )}
+        </div>
+      </section>
 
       {/* Metrics Grid */}
       <div className="stats-grid" style={{ marginBottom: '2rem' }}>
