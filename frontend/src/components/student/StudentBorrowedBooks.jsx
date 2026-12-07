@@ -3,6 +3,37 @@ import { api } from '../../services/api';
 import CopyIsbnButton from '../CopyIsbnButton';
 import { BookMarked, RefreshCw, AlertTriangle, Clock, CheckCircle2 } from 'lucide-react';
 
+const getDueDateUrgency = (dueDate) => {
+  if (typeof dueDate !== 'string') return null;
+
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dueDate);
+  if (!match) return null;
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const parsedDueDate = new Date(0);
+  parsedDueDate.setUTCHours(0, 0, 0, 0);
+  parsedDueDate.setUTCFullYear(year, month - 1, day);
+
+  if (
+    parsedDueDate.getUTCFullYear() !== year
+    || parsedDueDate.getUTCMonth() !== month - 1
+    || parsedDueDate.getUTCDate() !== day
+  ) {
+    return null;
+  }
+
+  const today = new Date();
+  const todayTimestamp = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  const daysRemaining = Math.round((parsedDueDate.getTime() - todayTimestamp) / 86400000);
+
+  if (daysRemaining < 0) return { label: 'Overdue', badgeClass: 'badge-danger' };
+  if (daysRemaining === 0) return { label: 'Due Today', badgeClass: 'badge-warning' };
+  if (daysRemaining <= 3) return { label: 'Due Soon', badgeClass: 'badge-info' };
+  return { label: 'On Track', badgeClass: 'badge-success' };
+};
+
 export default function StudentBorrowedBooks() {
   const [borrowedBooks, setBorrowedBooks] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -97,12 +128,13 @@ export default function StudentBorrowedBooks() {
                 <th>Issue Date</th>
                 <th>Due Date</th>
                 <th>Loan Status</th>
-                <th>Overdue / Notes</th>
+                <th>Due Date Status / Notes</th>
               </tr>
             </thead>
             <tbody>
               {filteredBooks.map((record) => {
                 const isOverdue = record.overdue;
+                const dueDateUrgency = getDueDateUrgency(record.dueDate);
                 return (
                   <tr key={record.id} style={{ backgroundColor: isOverdue ? '#fff5f5' : 'transparent' }}>
                     <td>
@@ -121,7 +153,7 @@ export default function StudentBorrowedBooks() {
                         fontWeight: isOverdue ? 700 : 500,
                         color: isOverdue ? '#dc2626' : '#334155'
                       }}>
-                        {record.dueDate}
+                        {dueDateUrgency ? record.dueDate : 'Unavailable'}
                       </span>
                     </td>
                     <td>
@@ -139,21 +171,22 @@ export default function StudentBorrowedBooks() {
                       )}
                     </td>
                     <td>
-                      {record.status === 'ISSUED' && isOverdue ? (
+                      {record.status === 'ISSUED' ? (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                          <span className="badge badge-danger" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                            <Clock size={12} />
-                            Overdue ({record.overdueDays}d)
-                          </span>
-                          <span style={{ fontSize: '0.8rem', color: '#b91c1c', fontWeight: 600 }}>
-                            Late Fine: ${record.fineAmount.toFixed(2)}
-                          </span>
+                          {dueDateUrgency ? (
+                            <span className={`badge ${dueDateUrgency.badgeClass}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                              {dueDateUrgency.label === 'On Track' ? <CheckCircle2 size={12} /> : <Clock size={12} />}
+                              {dueDateUrgency.label}
+                            </span>
+                          ) : (
+                            <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Due date unavailable</span>
+                          )}
+                          {isOverdue && (
+                            <span style={{ fontSize: '0.8rem', color: '#b91c1c', fontWeight: 600 }}>
+                              Late Fine: ${record.fineAmount.toFixed(2)}
+                            </span>
+                          )}
                         </div>
-                      ) : record.status === 'ISSUED' ? (
-                        <span style={{ fontSize: '0.825rem', color: '#16a34a', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                          <CheckCircle2 size={14} />
-                          On Schedule
-                        </span>
                       ) : record.fineAmount > 0 ? (
                         <span style={{ fontSize: '0.8rem', color: '#b91c1c', fontWeight: 500 }}>
                           Late return fine: ${record.fineAmount.toFixed(2)}
