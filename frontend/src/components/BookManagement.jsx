@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Edit2, Trash2, X, AlertCircle } from 'lucide-react';
+import { Plus, Edit2, Trash2, X, AlertCircle, BookOpen } from 'lucide-react';
 import { api } from '../services/api';
 import ClearableSearchInput from './ClearableSearchInput';
 import CopyIsbnButton from './CopyIsbnButton';
@@ -181,8 +181,22 @@ export default function BookManagement({ onActionCompleted }) {
                 </tr>
               ) : books.length === 0 ? (
                 <tr>
-                  <td colSpan="7" style={{ textAlign: 'center', padding: '32px', color: '#64748b' }}>
-                    No books found. Click "Add New Book" to create one.
+                  <td colSpan="7" style={{ textAlign: 'center', padding: '40px 24px', color: '#64748b' }}>
+                    <BookOpen size={40} aria-hidden="true" style={{ color: '#cbd5e1', marginBottom: '12px' }} />
+                    <p style={{ fontWeight: 600, fontSize: '1rem', color: '#1e293b', marginBottom: '6px' }}>
+                      {search.trim() ? 'No books match your search.' : 'No books found.'}
+                    </p>
+                    {!search.trim() && (
+                      <>
+                        <p style={{ fontSize: '0.9rem', marginBottom: '16px' }}>
+                          Start by adding your first book to the library.
+                        </p>
+                        <button type="button" className="btn btn-primary" onClick={handleOpenAdd}>
+                          <Plus size={18} />
+                          <span>Add Book</span>
+                        </button>
+                      </>
+                    )}
                   </td>
                 </tr>
               ) : (
