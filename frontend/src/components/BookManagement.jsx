@@ -156,7 +156,9 @@ export default function BookManagement({ onActionCompleted }) {
             onChange={setSearch}
           />
           <span style={{ fontSize: '0.88rem', color: '#64748b', fontWeight: 500 }}>
-            {books.length} book{books.length !== 1 ? 's' : ''} found
+            {books.length === 0
+              ? 'No books found'
+              : `Showing ${books.length} book${books.length !== 1 ? 's' : ''}`}
           </span>
         </div>
 

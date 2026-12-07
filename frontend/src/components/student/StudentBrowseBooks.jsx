@@ -118,6 +118,11 @@ export default function StudentBrowseBooks({ onActionCompleted }) {
             </select>
           </div>
         </div>
+        <div style={{ marginTop: '0.75rem', textAlign: 'right', fontSize: '0.88rem', color: '#64748b', fontWeight: 500 }}>
+          {books.length === 0
+            ? 'No books found'
+            : `Showing ${books.length} book${books.length !== 1 ? 's' : ''}`}
+        </div>
       </div>
 
       {/* Books Table / Cards */}
