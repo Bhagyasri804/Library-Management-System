@@ -178,6 +178,30 @@ public class AdminIntegrationTest {
     }
 
     @Test
+    void createBook_duplicateIsbn_returnsConflictWithoutCreatingDuplicate() throws Exception {
+        String isbn = "DUP-ISBN-" + System.currentTimeMillis();
+        BookRequest bookReq = new BookRequest("Duplicate Test Book", "Test Author", isbn, null, 1, 1, "");
+
+        mockMvc.perform(post("/api/admin/books")
+                        .header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(bookReq)))
+                .andExpect(status().isCreated());
+
+        BookRequest duplicateReq = new BookRequest("Duplicate Test Book", "Test Author", isbn.toLowerCase(), null, 1, 1, "");
+        mockMvc.perform(post("/api/admin/books")
+                        .header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(duplicateReq)))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message").value("Book with ISBN '" + isbn + "' already exists"));
+
+        assertEquals(1, bookRepository.findAll().stream()
+                .filter(book -> isbn.equalsIgnoreCase(book.getIsbn()))
+                .count());
+    }
+
+    @Test
     void userManagement_librarians_and_statusToggle() throws Exception {
         // 1. Add Librarian
         String libEmail = "librarian_" + System.currentTimeMillis() + "@test.com";

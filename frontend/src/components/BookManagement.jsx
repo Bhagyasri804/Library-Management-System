@@ -104,7 +104,8 @@ export default function BookManagement({ onActionCompleted }) {
       fetchBooks();
       if (onActionCompleted) onActionCompleted();
     } catch (err) {
-      setError(err.message);
+      const duplicateIsbn = /isbn.*already exists/i.test(err.message);
+      setError(duplicateIsbn ? 'This book already exists in the library.' : err.message);
     }
   };
 
