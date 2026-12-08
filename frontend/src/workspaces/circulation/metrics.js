@@ -7,4 +7,5 @@ export const metrics = rows => [
   { label: "Due today", value: count(rows, r => r.daysLeft === 0), note: "Returns scheduled today" },
   { label: "Long overdue", value: count(rows, r => r.overdueDuration >= 14), note: "At least 14 days past due" },
   { label: "Invalid loan dates", value: count(rows, r => r.dateSequence === 'Invalid'), note: "Review loans whose issue date occurs after the due date." },
+  { label: "Due this week", value: count(rows, r => r.dueWindow === 'Next 7 days'), note: "Open loans due between today and seven days from today." },
 ];
