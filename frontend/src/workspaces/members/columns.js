@@ -5,4 +5,7 @@ export const columns = [
   { key: "role", label: "Role" },
   { key: "accountState", label: "Account" },
   { key: "createdAt", label: "Created" },
+  { key: "emailState", label: "Email format" },
+  { key: "phoneState", label: "Phone format" },
+  { key: "accountAge", label: "Account age (days)" },
 ];
