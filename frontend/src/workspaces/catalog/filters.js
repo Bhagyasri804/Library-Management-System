@@ -8,4 +8,5 @@ export const filters = () => [
   { id: "isbnformat", label: "Check ISBN format", match: r => r.isbnState === 'Check format' },
   { id: "highuse", label: "Issued at least 80%", match: r => r.utilization !== null && r.utilization >= 80 },
   { id: "review03", label: "ISBN checksum review", match: r => r.isbnChecksum === 'Invalid' },
+  { id: "review04", label: "Limited availability", match: r => r.stockCoverage === 'Below 25%' || r.stockCoverage === 'No available copies' },
 ];
