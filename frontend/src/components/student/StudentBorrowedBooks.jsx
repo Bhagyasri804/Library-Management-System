@@ -155,7 +155,7 @@ export default function StudentBorrowedBooks() {
       </section>
 
       {/* Filter Tabs */}
-      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.25rem' }}>
+      <div role="group" aria-label="Filter borrowed books" style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.25rem' }}>
         {[
           { key: 'ALL', label: `All Books (${borrowedBooks.length})` },
           { key: 'ISSUED', label: `Currently Borrowed (${borrowedBooks.filter(b => b.status === 'ISSUED').length})` },
