@@ -1354,6 +1354,70 @@ input, select, textarea {
   color: var(--primary);
 }
 
+.intelligence-demand-heading {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.intelligence-info-tooltip {
+  position: relative;
+  display: inline-flex;
+}
+
+.intelligence-info-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  color: var(--text-muted);
+}
+
+.intelligence-info-button:hover {
+  background: var(--bg-subtle);
+  color: var(--primary);
+}
+
+.intelligence-info-button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.intelligence-info-content {
+  position: absolute;
+  z-index: 25;
+  top: calc(100% + 7px);
+  left: 50%;
+  width: min(280px, calc(100vw - 40px));
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.45;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%);
+}
+
+.intelligence-info-tooltip.is-open .intelligence-info-content,
+.intelligence-info-button:focus-visible + .intelligence-info-content {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  .intelligence-info-tooltip:hover .intelligence-info-content {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
 .intelligence-panel-heading > .badge {
   flex: 0 0 auto;
   gap: 4px;
