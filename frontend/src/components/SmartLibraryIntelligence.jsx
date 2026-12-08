@@ -6,6 +6,7 @@ import {
   BarChart3,
   BookOpen,
   Clock3,
+  Info,
   Lightbulb,
   Minus,
   RefreshCw,
@@ -108,6 +109,7 @@ export default function SmartLibraryIntelligence() {
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
   const [retry, setRetry] = useState(0);
+  const [forecastInfoOpen, setForecastInfoOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -226,7 +228,23 @@ export default function SmartLibraryIntelligence() {
             <article className="card intelligence-panel">
               <div className="intelligence-panel-heading">
                 <div>
-                  <h3>Most borrowed books</h3>
+                  <div className="intelligence-demand-heading">
+                    <h3>Most borrowed books</h3>
+                    <span className={`intelligence-info-tooltip ${forecastInfoOpen ? 'is-open' : ''}`}>
+                      <button
+                        type="button"
+                        className="intelligence-info-button"
+                        aria-label="Forecast information about most borrowed books"
+                        aria-describedby="intelligence-demand-tooltip"
+                        onClick={() => setForecastInfoOpen((isOpen) => !isOpen)}
+                      >
+                        <Info size={16} aria-hidden="true" />
+                      </button>
+                      <span id="intelligence-demand-tooltip" className="intelligence-info-content" role="tooltip">
+                        Book demand is ranked using actual borrowing records during the selected borrowing period. Higher borrowing counts indicate greater demand. These are historical demand indicators, not guaranteed future predictions.
+                      </span>
+                    </span>
+                  </div>
                   <p>Ranked by borrowing records in the selected period.</p>
                 </div>
                 <BarChart3 size={20} className="intelligence-heading-icon" />
