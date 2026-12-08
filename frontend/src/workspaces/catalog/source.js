@@ -21,6 +21,7 @@ export async function load() {
     const stockIntegrity = total < 0 || available < 0 || issued < 0 || total !== available + issued ? 'Check counts' : 'Balanced';
     const isbnState = !isbn ? 'Missing' : /^(?:\d{9}[\dXx]|\d{13})$/.test(isbn) ? 'Format valid' : 'Check format';
     return { ...row,
+      stockCoverage: total <= 0 ? 'No registered stock' : available <= 0 ? 'No available copies' : available / total < 0.25 ? 'Below 25%' : 'At least 25%',
       isbnChecksum: !isbn ? 'Missing' : validIsbn(isbn) ? 'Valid' : 'Invalid', stockState: available <= 0 ? 'Out of stock' : available <= 2 ? 'Low stock' : 'Available',
       stockIntegrity, isbnState, utilization: total > 0 ? Math.round(100 * issued / total) : null };
   });
