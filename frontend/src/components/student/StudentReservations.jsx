@@ -26,6 +26,14 @@ export default function StudentReservations({ onActionCompleted }) {
     fetchReservations();
   }, []);
 
+  const pendingReservationCount = reservations.filter((reservation) => reservation.status === 'PENDING').length;
+  const fulfilledReservationCount = reservations.filter((reservation) => reservation.status === 'FULFILLED').length;
+  const reservationSummaryCards = [
+    { label: 'Total Reservations', value: reservations.length, Icon: BookOpen },
+    { label: 'Pending Reservations', value: pendingReservationCount, Icon: Clock },
+    { label: 'Fulfilled Reservations', value: fulfilledReservationCount, Icon: CheckCircle },
+  ];
+
   const handleCancel = async (reservation) => {
     if (!window.confirm(`Are you sure you want to cancel your reservation for "${reservation.bookTitle}"?`)) {
       return;
@@ -80,6 +88,15 @@ export default function StudentReservations({ onActionCompleted }) {
           <span>{errorMessage}</span>
         </div>
       )}
+
+      <section className="challenge-summary reservation-summary" aria-label="Reservation summary">
+        {reservationSummaryCards.map(({ label, value, Icon }) => (
+          <article className="challenge-summary-card" key={label}>
+            <span className="challenge-summary-icon" aria-hidden="true"><Icon size={20} /></span>
+            <div><strong>{value}</strong><span>{label}</span></div>
+          </article>
+        ))}
+      </section>
 
       <div className="card table-container">
         {loading && reservations.length === 0 ? (
