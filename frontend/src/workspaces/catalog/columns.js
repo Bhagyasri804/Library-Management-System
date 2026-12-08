@@ -11,4 +11,5 @@ export const columns = [
   { key: "isbnState", label: "ISBN format" },
   { key: "utilization", label: "Issued (%)" },
   { key: "isbnChecksum", label: "ISBN checksum" },
+  { key: "stockCoverage", label: "Stock coverage" },
 ];
