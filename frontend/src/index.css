@@ -1242,12 +1242,54 @@ input, select, textarea {
   margin-bottom: 0;
 }
 
+.challenge-target-field {
+  min-width: 0;
+}
+
 .challenge-create-form .form-group > span {
   display: block;
   margin-bottom: 8px;
   color: var(--text-main);
   font-size: 0.85rem;
   font-weight: 600;
+}
+
+.challenge-target-presets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.challenge-target-presets > span {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.challenge-target-preset {
+  min-width: 36px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.challenge-target-preset:hover,
+.challenge-target-preset.is-selected {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary-hover);
+}
+
+.challenge-target-preset:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .challenge-create-button {

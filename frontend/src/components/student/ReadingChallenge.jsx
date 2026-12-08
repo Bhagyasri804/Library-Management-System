@@ -94,6 +94,8 @@ export default function ReadingChallenge() {
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
 
+  const targetPresets = type === 'BOOKS' ? [3, 5, 10] : [300, 500, 1000];
+
   const loadChallenges = async () => {
     try {
       setLoading(true);
@@ -228,20 +230,36 @@ export default function ReadingChallenge() {
               <option value="PAGES">Pages read</option>
             </select>
           </label>
-          <label className="form-group">
-            <span>{type === 'BOOKS' ? 'Books target' : 'Pages target'}</span>
-            <input
-              className="form-input"
-              type="number"
-              min="1"
-              max="1000000"
-              step="1"
-              required
-              value={target}
-              onChange={(event) => setTarget(event.target.value)}
-              placeholder={type === 'BOOKS' ? 'e.g. 4 books' : 'e.g. 500 pages'}
-            />
-          </label>
+          <div className="challenge-target-field">
+            <label className="form-group">
+              <span>{type === 'BOOKS' ? 'Books target' : 'Pages target'}</span>
+              <input
+                className="form-input"
+                type="number"
+                min="1"
+                max="1000000"
+                step="1"
+                required
+                value={target}
+                onChange={(event) => setTarget(event.target.value)}
+                placeholder={type === 'BOOKS' ? 'e.g. 4 books' : 'e.g. 500 pages'}
+              />
+            </label>
+            <div className="challenge-target-presets" role="group" aria-label={`${type === 'BOOKS' ? 'Book' : 'Page'} goal presets`}>
+              <span>Quick goals</span>
+              {targetPresets.map((preset) => (
+                <button
+                  type="button"
+                  key={preset}
+                  className={`challenge-target-preset ${target === String(preset) ? 'is-selected' : ''}`}
+                  aria-pressed={target === String(preset)}
+                  onClick={() => setTarget(String(preset))}
+                >
+                  {preset}
+                </button>
+              ))}
+            </div>
+          </div>
           <button className="btn btn-primary challenge-create-button" type="submit" disabled={submitting}>
             <Plus size={17} /> Create challenge
           </button>
