@@ -25,6 +25,41 @@ const formatMonth = (date) => new Date(`${date}T12:00:00`).toLocaleDateString(un
   month: 'long',
   year: 'numeric',
 });
+const getChallengeAgeLabel = (dateValue) => {
+  if (typeof dateValue !== 'string') return null;
+
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateValue);
+  if (!match) return null;
+
+  const startDate = new Date(`${dateValue}T12:00:00`);
+  const [year, month, day] = match.slice(1).map(Number);
+  if (
+    !Number.isFinite(startDate.getTime())
+    || startDate.getFullYear() !== year
+    || startDate.getMonth() !== month - 1
+    || startDate.getDate() !== day
+  ) {
+    return null;
+  }
+
+  const calendarTimestamp = (dateYear, dateMonth, dateDay) => {
+    const calendarDate = new Date(0);
+    calendarDate.setUTCFullYear(dateYear, dateMonth, dateDay);
+    return calendarDate.getTime();
+  };
+  const today = new Date();
+  const daysAgo = Math.round((
+    calendarTimestamp(today.getFullYear(), today.getMonth(), today.getDate())
+    - calendarTimestamp(startDate.getFullYear(), startDate.getMonth(), startDate.getDate())
+  ) / 86400000);
+
+  if (daysAgo < 0) return null;
+  if (daysAgo === 0) return 'Started today';
+  if (daysAgo < 7) return `Started ${daysAgo} ${daysAgo === 1 ? 'day' : 'days'} ago`;
+
+  const weeksAgo = Math.floor(daysAgo / 7);
+  return `Started ${weeksAgo} ${weeksAgo === 1 ? 'week' : 'weeks'} ago`;
+};
 const currentMonthLabel = new Date().toLocaleDateString(undefined, {
   month: 'long',
   year: 'numeric',
@@ -253,6 +288,7 @@ export default function ReadingChallenge() {
             const isPages = challenge.type === 'PAGES';
             const complete = challenge.status === 'COMPLETED';
             const active = challenge.status === 'ACTIVE';
+            const ageLabel = getChallengeAgeLabel(challenge.startDate);
             const Icon = isPages ? FileText : BookOpen;
             const rawProgressPercentage = challenge.progressPercentage;
             const progressPercentage = Number(rawProgressPercentage);
@@ -283,7 +319,10 @@ export default function ReadingChallenge() {
                     {challenge.status.toLowerCase()}
                   </span>
                 </div>
-                <p className="challenge-card-month">{formatMonth(challenge.startDate)}</p>
+                <div className="challenge-card-meta">
+                  <p className="challenge-card-month">{formatMonth(challenge.startDate)}</p>
+                  {ageLabel && <span className="challenge-age-badge">{ageLabel}</span>}
+                </div>
                 <h3>{challengeTitle(challenge)}</h3>
                 {complete ? (
                   <div className="challenge-achievement">
