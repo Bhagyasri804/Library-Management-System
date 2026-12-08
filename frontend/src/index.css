@@ -977,6 +977,11 @@ input, select, textarea {
   margin-bottom: 24px;
 }
 
+.reservation-summary {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  margin-bottom: 20px;
+}
+
 .challenge-summary-card {
   display: flex;
   align-items: center;
