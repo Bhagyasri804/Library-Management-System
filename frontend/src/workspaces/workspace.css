@@ -1,0 +1,32 @@
+.ws-panel { color: inherit; display: grid; gap: 1rem; min-width: 0; }
+.ws-header, .ws-detail header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.ws-header h2 { margin: 0; }
+.ws-header p { color: #64748b; margin: .4rem 0; }
+.ws-panel button, .ws-panel input, .ws-panel select { font: inherit; border: 1px solid #cbd5e1; border-radius: 8px; padding: .55rem .75rem; background: white; color: #1e293b; }
+.ws-panel button { cursor: pointer; }
+.ws-panel button:hover:not(:disabled) { background: #eff6ff; border-color: #64748b; }
+.ws-panel button:disabled { opacity: .5; cursor: not-allowed; }
+.ws-panel :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+.ws-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(145px,1fr)); gap: .8rem; }
+.ws-metrics article, .ws-detail, .ws-supplement { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1rem; }
+.ws-metrics article { display: grid; gap: .45rem; }
+.ws-metrics strong { font-size: 1.65rem; color: #0f172a; }
+.ws-metrics small { color: #64748b; }
+.ws-controls { display: flex; align-items: end; gap: .7rem; flex-wrap: wrap; }
+.ws-controls label { display: grid; gap: .3rem; font-size: .85rem; }
+.ws-controls input { max-width: 100%; }
+.ws-table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 10px; background: white; }
+.ws-table { width: 100%; border-collapse: collapse; text-align: left; }
+.ws-table th, .ws-table td { padding: .7rem; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+.ws-table th { background: #f8fafc; }
+.ws-table th button { border: 0; background: transparent; font-weight: 600; padding: .3rem; }
+.ws-table tbody tr:hover { background: #f8fafc; }
+.ws-pages { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.ws-empty { padding: 1rem; text-align: center; }
+.ws-error { color: #991b1b; background: #fef2f2; padding: .8rem; border-radius: 8px; }
+.ws-detail dl { display: grid; grid-template-columns: minmax(100px, 1fr) 2fr; gap: .6rem; }
+.ws-detail dt { font-weight: 600; }
+.ws-detail dd { margin: 0; overflow-wrap: anywhere; }
+.ws-supplement ul { padding-left: 1.3rem; }
+.ws-supplement li { margin: .5rem 0; }
+@media(max-width:600px) { .ws-controls label { width: 100%; } .ws-controls input,.ws-controls select { width: 100%; } .ws-detail dl { grid-template-columns: 1fr; } }
