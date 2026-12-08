@@ -2,6 +2,7 @@ import React from 'react';
 import Breakdown from '../Breakdown';
 
 const dimensions = [
+  { key: "requestPriority", label: "Personal request priority", value: r => r.requestPriority },
   { key: "wait", label: "Pending wait band", value: r => r.waitBand },
   { key: "month", label: "Request month", value: r => r.requestedMonth },
   { key: "status", label: "Reservation status", value: r => r.status },
@@ -9,6 +10,7 @@ const dimensions = [
 ];
 
 const reviewRules = [
+  { key: "review03", label: "Pending for 30 days", match: r => r.requestPriority === 'Review', description: "Review personal requests pending for at least 30 days; this does not determine queue position." },
   { key: "long", label: "Long pending requests", match: r => r.status === 'PENDING' && r.age !== null && r.age >= 14, description: "Requests still pending after at least 14 days." },
   { key: "recent", label: "New pending requests", match: r => r.status === 'PENDING' && r.age !== null && r.age < 3, description: "Requests placed within the last three days." },
   { key: "dates", label: "Date issues", match: r => r.dateState === 'Check request date', description: "Requests with absent, invalid or future reservation dates." },

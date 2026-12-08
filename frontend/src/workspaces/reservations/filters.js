@@ -7,4 +7,5 @@ export const filters = () => [
   { id: "longwait", label: "Pending 14+ days", match: r => r.status === 'PENDING' && r.age !== null && r.age >= 14 },
   { id: "fresh", label: "Pending under 3 days", match: r => r.status === 'PENDING' && r.age !== null && r.age < 3 },
   { id: "datecheck", label: "Check request date", match: r => r.dateState === 'Check request date' },
+  { id: "review03", label: "Pending for 30 days", match: r => r.requestPriority === 'Review' },
 ];

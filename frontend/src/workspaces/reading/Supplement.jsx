@@ -2,6 +2,7 @@ import React from 'react';
 import Breakdown from '../Breakdown';
 
 const dimensions = [
+  { key: "chronology", label: "Loan chronology", value: r => r.chronology },
   { key: "month", label: "Issue month", value: r => r.issueMonth },
   { key: "timing", label: "Return timing", value: r => r.returnTiming },
   { key: "author", label: "Author", value: r => r.bookAuthor },
@@ -9,6 +10,7 @@ const dimensions = [
 ];
 
 const reviewRules = [
+  { key: "review03", label: "Invalid loan chronology", match: r => r.chronology === 'Invalid', description: "Review future issue or return dates and dates in the wrong order." },
   { key: "late", label: "Returned late", match: r => r.returnTiming === 'Returned late', description: "Completed loans that exceeded their due dates." },
   { key: "open", label: "Currently overdue", match: r => r.returnTiming === 'Overdue', description: "Open loans that need to be returned." },
   { key: "long", label: "Long duration", match: r => r.loanDuration !== null && r.loanDuration >= 30, description: "Loans held for at least 30 days, including open loans." },

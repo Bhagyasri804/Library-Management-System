@@ -7,4 +7,5 @@ export const filters = () => [
   { id: "returnedlate", label: "Returned late", match: r => r.returnTiming === 'Returned late' },
   { id: "ontime", label: "Returned on time", match: r => r.returnTiming === 'Returned on time' },
   { id: "longloan", label: "Loan duration 30+ days", match: r => r.loanDuration !== null && r.loanDuration >= 30 },
+  { id: "review03", label: "Invalid loan chronology", match: r => r.chronology === 'Invalid' },
 ];
