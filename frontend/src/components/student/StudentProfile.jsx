@@ -143,6 +143,7 @@ export default function StudentProfile({ currentUser, onProfileUpdated }) {
                 <User size={18} style={{ position: 'absolute', left: '12px', color: '#94a3b8' }} />
                 <input
                   type="text"
+                  autoComplete="name"
                   required
                   className="input-field"
                   style={{ paddingLeft: '38px' }}
