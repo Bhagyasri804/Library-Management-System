@@ -129,6 +129,7 @@ export default function LoginModal({ onLoginSuccess }) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="student@univ.edu"
+                  autoComplete="email"
                 />
               </div>
             </div>
