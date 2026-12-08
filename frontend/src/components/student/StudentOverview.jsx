@@ -12,6 +12,7 @@ function chooseRandomBook(books, excludedBookId) {
 export default function StudentOverview({ stats, loading, onNavigate }) {
   const [books, setBooks] = useState([]);
   const [featuredBook, setFeaturedBook] = useState(null);
+  const [discoveredCount, setDiscoveredCount] = useState(1);
   const [bookLoading, setBookLoading] = useState(true);
   const [bookError, setBookError] = useState(false);
   const [catalogReload, setCatalogReload] = useState(0);
@@ -45,6 +46,16 @@ export default function StudentOverview({ stats, loading, onNavigate }) {
       isActive = false;
     };
   }, [catalogReload]);
+
+  const handleDiscoverAnotherBook = () => {
+    if (!featuredBook) return;
+
+    const nextBook = chooseRandomBook(books, featuredBook.id);
+    if (!nextBook || nextBook.id === featuredBook.id) return;
+
+    setFeaturedBook(nextBook);
+    setDiscoveredCount((count) => count + 1);
+  };
 
   if (loading) {
     return (
@@ -201,15 +212,20 @@ export default function StudentOverview({ stats, loading, onNavigate }) {
                   </div>
                 </dl>
               </div>
-              <button
-                className="btn btn-primary daily-book-action"
-                onClick={() => setFeaturedBook(chooseRandomBook(books, featuredBook.id))}
-                disabled={books.length < 2}
-                title={books.length < 2 ? 'Add more books to discover another title' : undefined}
-              >
-                <RefreshCw size={16} />
-                <span>Discover Another Book</span>
-              </button>
+              <div className="daily-book-actions">
+                <button
+                  className="btn btn-primary daily-book-action"
+                  onClick={handleDiscoverAnotherBook}
+                  disabled={books.length < 2}
+                  title={books.length < 2 ? 'Add more books to discover another title' : undefined}
+                >
+                  <RefreshCw size={16} />
+                  <span>Discover Another Book</span>
+                </button>
+                <p className="daily-book-counter" aria-live="polite" aria-atomic="true">
+                  Books explored: <strong>{discoveredCount}</strong>
+                </p>
+              </div>
             </>
           )}
         </div>
