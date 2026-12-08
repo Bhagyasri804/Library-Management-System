@@ -4,4 +4,7 @@ export const filters = () => [
   { id: "fulfilled", label: "Fulfilled", match: r => r.status === 'FULFILLED' },
   { id: "cancelled", label: "Cancelled", match: r => r.status === 'CANCELLED' },
   { id: "waiting", label: "Waiting 7+ days", match: r => r.status === 'PENDING' && r.age >= 7 },
+  { id: "longwait", label: "Pending 14+ days", match: r => r.status === 'PENDING' && r.age !== null && r.age >= 14 },
+  { id: "fresh", label: "Pending under 3 days", match: r => r.status === 'PENDING' && r.age !== null && r.age < 3 },
+  { id: "datecheck", label: "Check request date", match: r => r.dateState === 'Check request date' },
 ];
