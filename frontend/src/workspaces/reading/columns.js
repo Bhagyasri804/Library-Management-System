@@ -1,4 +1,5 @@
 export const columns = [
+  { key: "durationReview", label: "Extended borrowing" },
   { key: "bookTitle", label: "Book" },
   { key: "bookAuthor", label: "Author" },
   { key: "issueDate", label: "Issued" },

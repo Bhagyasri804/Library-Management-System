@@ -1,5 +1,6 @@
 import { sum, count } from '../data';
 export const metrics = rows => [
+  { label: "Repeated email", value: rows.filter(r => r.emailCollision === "Repeated email").length, note: "Review accounts sharing the same normalized email address." },
   { label: "Members", value: rows.length, note: "Matching accounts" },
   { label: "Active", value: count(rows, r => r.active), note: "Enabled accounts" },
   { label: "Inactive", value: count(rows, r => !r.active), note: "Disabled accounts" },

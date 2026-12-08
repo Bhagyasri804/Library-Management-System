@@ -7,7 +7,7 @@ export default {
   id: 'members_workspace',
   title: "Member audit",
   description: "Review account age, role distribution and contact format completeness.",
-  reviewField: "tenureBand",
+  reviewField: "emailCollision",
   roles: ['ADMIN'],
   load, columns, filters, metrics, Supplement,
   details: row => columns.map(column => ({ label: column.label, value: row[column.key] })),

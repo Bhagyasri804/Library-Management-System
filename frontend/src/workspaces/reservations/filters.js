@@ -1,5 +1,6 @@
 import { number } from '../data';
 export const filters = () => [
+  { id: "review05", label: "Repeated pending request", match: r => r.repeatRequest === "Repeated pending" },
   { id: "pending", label: "Pending", match: r => r.status === 'PENDING' },
   { id: "fulfilled", label: "Fulfilled", match: r => r.status === 'FULFILLED' },
   { id: "cancelled", label: "Cancelled", match: r => r.status === 'CANCELLED' },
