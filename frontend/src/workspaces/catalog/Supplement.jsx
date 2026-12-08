@@ -1,13 +1,20 @@
 import React from 'react';
-import { number } from '../data';
-const checks = [
-  { label: "Missing ISBN", match: r => !r.isbn },
-  { label: "Copy count mismatch", match: r => number(r.totalCopies) !== number(r.availableCopies) + number(r.issuedCopies) },
-  { label: "Uncategorized", match: r => !r.categoryName },
+import Breakdown from '../Breakdown';
+
+const dimensions = [
+  { key: "category", label: "Category", value: r => r.categoryName },
+  { key: "stock", label: "Stock state", value: r => r.stockState },
+  { key: "integrity", label: "Stock integrity", value: r => r.stockIntegrity },
+  { key: "isbn", label: "ISBN format", value: r => r.isbnState },
 ];
+
+const reviewRules = [
+  { key: "counts", label: "Stock discrepancy", match: r => r.stockIntegrity === 'Check counts', description: "Compare registered, issued and available counts before making corrections." },
+  { key: "isbn", label: "ISBN review", match: r => r.isbnState !== 'Format valid', description: "Review absent or malformed ISBN values; checksum validation is not included." },
+  { key: "demand", label: "High utilization", match: r => r.utilization !== null && r.utilization >= 80, description: "Titles with at least 80% of registered copies issued." },
+];
+
 export default function Supplement({ rows }) {
-  return <section className="ws-supplement"><h3>Review checklist</h3><p>Counts reflect the currently filtered records.</p><ul>{checks.map(check => {
-    const matches = rows.filter(check.match);
-    return <li key={check.label}><strong>{check.label}: {matches.length}</strong>{matches.length > 0 && <ul>{matches.slice(0, 5).map(row => <li key={row.id}>{row.title || row.bookTitle || row.fullName || `Record ${row.id}`}</li>)}</ul>}</li>;
-  })}</ul></section>;
+  return <Breakdown rows={rows} dimensions={dimensions} reviewRules={reviewRules}
+    title="Catalog distribution and stock review" recordLabel={r => `${r.title || 'Untitled'} — ${r.author || 'Unknown author'}`} />;
 }
