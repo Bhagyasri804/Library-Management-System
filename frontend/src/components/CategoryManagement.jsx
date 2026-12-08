@@ -46,13 +46,24 @@ export default function CategoryManagement({ onActionCompleted }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+
+    const cleanedFormData = {
+      ...formData,
+      name: formData.name.trim(),
+    };
+
+    if (!cleanedFormData.name) {
+      setError('Category name cannot be empty.');
+      return;
+    }
+
     try {
       if (editingCategory) {
-        await api.updateCategory(editingCategory.id, formData);
-        setSuccess(`Category "${formData.name}" updated successfully.`);
+        await api.updateCategory(editingCategory.id, cleanedFormData);
+        setSuccess(`Category "${cleanedFormData.name}" updated successfully.`);
       } else {
-        await api.createCategory(formData);
-        setSuccess(`Category "${formData.name}" created successfully.`);
+        await api.createCategory(cleanedFormData);
+        setSuccess(`Category "${cleanedFormData.name}" created successfully.`);
       }
 
       setIsModalOpen(false);
