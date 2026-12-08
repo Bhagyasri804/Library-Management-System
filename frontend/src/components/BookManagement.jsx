@@ -150,7 +150,7 @@ export default function BookManagement({ onActionCompleted }) {
       <div className="table-container">
         <div className="table-header-bar">
           <ClearableSearchInput
-            placeholder="Search books by title, author, ISBN..."
+          placeholder="Search by book title, author, or ISBN..."
             ariaLabel="Search books by title, author, or ISBN"
             value={search}
             onChange={setSearch}
