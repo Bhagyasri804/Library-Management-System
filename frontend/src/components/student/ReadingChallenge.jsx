@@ -325,9 +325,15 @@ export default function ReadingChallenge() {
                 </div>
                 <h3>{challengeTitle(challenge)}</h3>
                 {complete ? (
-                  <div className="challenge-achievement">
-                    <Trophy size={19} />
-                    <span>Achievement unlocked</span>
+                  <div className="challenge-completion-banner">
+                    <span className="challenge-completion-icon" aria-hidden="true">
+                      <Trophy size={20} />
+                    </span>
+                    <div className="challenge-completion-content">
+                      <strong>Monthly Goal Achieved!</strong>
+                      <span>{challenge.progress} of {challenge.target} {isPages ? 'pages' : 'books'}</span>
+                      <p>Congratulations on completing your reading goal!</p>
+                    </div>
                   </div>
                 ) : (
                   <p className="challenge-remaining">
