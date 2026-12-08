@@ -291,11 +291,12 @@ export default function UserManagement({ onActionCompleted }) {
                 <div className="form-group">
                   <label>Phone Number (Optional)</label>
                   <input
-                    type="text"
+                    type="tel"
                     className="form-input"
                     value={formData.phoneNumber}
                     onChange={(e) => setFormData({ ...formData, phoneNumber: e.target.value })}
                     placeholder="e.g. +1 555-0192"
+                    autoComplete="tel"
                   />
                 </div>
               </div>
