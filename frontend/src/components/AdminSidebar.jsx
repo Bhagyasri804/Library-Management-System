@@ -13,7 +13,7 @@ export default function AdminSidebar({ activeTab, onSelectTab }) {
   ];
 
   return (
-    <aside className="sidebar">
+    <aside className="sidebar" aria-label="Admin navigation menu">
       {tabs.map((tab) => {
         const Icon = tab.icon;
         const isActive = activeTab === tab.id;
