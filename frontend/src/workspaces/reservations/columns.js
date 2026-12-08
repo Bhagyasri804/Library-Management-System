@@ -8,4 +8,5 @@ export const columns = [
   { key: "waitBand", label: "Pending wait band" },
   { key: "requestedMonth", label: "Request month" },
   { key: "dateState", label: "Date quality" },
+  { key: "requestPriority", label: "Personal request priority" },
 ];
