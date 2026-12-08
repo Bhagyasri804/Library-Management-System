@@ -1,4 +1,5 @@
 export const columns = [
+  { key: "repeatRequest", label: "Repeated pending request" },
   { key: "bookTitle", label: "Book" },
   { key: "bookAuthor", label: "Author" },
   { key: "bookIsbn", label: "ISBN" },
