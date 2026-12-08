@@ -4,4 +4,7 @@ export const filters = () => [
   { id: "student", label: "Students", match: r => r.role === 'STUDENT' },
   { id: "librarian", label: "Librarians", match: r => r.role === 'LIBRARIAN' },
   { id: "phone", label: "Missing phone", match: r => !r.phoneNumber },
+  { id: "emailcheck", label: "Email needs review", match: r => r.emailState !== 'Format valid' },
+  { id: "phonecheck", label: "Phone needs review", match: r => r.phoneState !== 'Format valid' },
+  { id: "new", label: "Joined in last 30 days", match: r => r.accountAge !== null && r.accountAge <= 30 },
 ];

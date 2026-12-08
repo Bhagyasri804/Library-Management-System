@@ -3,5 +3,16 @@ import { number, dayOffset } from '../data';
 export async function load() {
   const records = await api.getUsers();
   if (!Array.isArray(records)) throw new Error('Invalid records response');
-  return records.map(row => ({...row, accountState: row.active ? 'Active' : 'Inactive'}));
+  return records.map(row => {
+    const email = String(row.email ?? '').trim();
+    const phone = String(row.phoneNumber ?? '').trim();
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const phoneDigits = phone.replace(/\D/g, '');
+    const phoneValid = phoneDigits.length >= 7 && phoneDigits.length <= 15 && /^[+\d\s().-]+$/.test(phone);
+    const accountAge = dayOffset(row.createdAt);
+    return { ...row, accountState: row.active ? 'Active' : 'Inactive',
+      emailState: !email ? 'Missing' : emailValid ? 'Format valid' : 'Check format',
+      phoneState: !phone ? 'Missing' : phoneValid ? 'Format valid' : 'Check format',
+      accountAge: accountAge === null || accountAge > 0 ? null : -accountAge };
+  });
 }
