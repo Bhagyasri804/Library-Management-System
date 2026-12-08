@@ -3,6 +3,7 @@ import Breakdown from '../Breakdown';
 import { number } from '../data';
 
 const dimensions = [
+  { key: "fineReview", label: "Fine review", value: r => r.fineReview },
   { key: "dueWindow", label: "Due window", value: r => r.dueWindow },
   { key: "dateSequence", label: "Loan date sequence", value: r => r.dateSequence },
   { key: "follow", label: "Follow-up band", value: r => r.followUp },
@@ -12,6 +13,7 @@ const dimensions = [
 ];
 
 const reviewRules = [
+  { key: "review05", label: "Fine review", match: r => r.fineReview === "Check amount", description: "Review missing, negative or nonnumeric fine amounts." },
   { key: "review04", label: "Due this week", match: r => r.dueWindow === 'Next 7 days', description: "Open loans due between today and seven days from today." },
   { key: "review03", label: "Invalid loan dates", match: r => r.dateSequence === 'Invalid', description: "Review loans whose issue date occurs after the due date." },
   { key: "severe", label: "Long overdue", match: r => r.overdueDuration >= 14, description: "Prioritize these open loans for follow-up." },
