@@ -7,4 +7,7 @@ export const columns = [
   { key: "availableCopies", label: "Available" },
   { key: "issuedCopies", label: "Issued" },
   { key: "stockState", label: "Stock state" },
+  { key: "stockIntegrity", label: "Stock integrity" },
+  { key: "isbnState", label: "ISBN format" },
+  { key: "utilization", label: "Issued (%)" },
 ];
