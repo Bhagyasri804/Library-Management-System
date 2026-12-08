@@ -284,11 +284,12 @@ export default function BookManagement({ onActionCompleted }) {
                     />
                   </div>
                   <div className="form-group">
-                    <label>ISBN *</label>
+                    <label htmlFor="book-isbn">ISBN *</label>
                     <input
                       type="text"
                       required
                       className="form-input"
+                      id="book-isbn"
                       value={formData.isbn}
                       onChange={(e) => setFormData({ ...formData, isbn: e.target.value })}
                       placeholder="e.g. 978-0132350884"
