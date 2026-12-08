@@ -6,4 +6,5 @@ export const metrics = rows => [
   { label: "Out of stock", value: count(rows, r => r.stockState === 'Out of stock'), note: "Requires stock review" },
   { label: "Stock discrepancies", value: count(rows, r => r.stockIntegrity === 'Check counts'), note: "Unbalanced or negative copy counts" },
   { label: "ISBN format issues", value: count(rows, r => r.isbnState !== 'Format valid'), note: "Format review only; not checksum validation" },
+  { label: "ISBN checksum review", value: count(rows, r => r.isbnChecksum === 'Invalid'), note: "Identify titles with invalid ISBN checksums before catalog corrections." },
 ];

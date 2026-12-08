@@ -7,4 +7,5 @@ export const filters = () => [
   { id: "integrity", label: "Check stock counts", match: r => r.stockIntegrity === 'Check counts' },
   { id: "isbnformat", label: "Check ISBN format", match: r => r.isbnState === 'Check format' },
   { id: "highuse", label: "Issued at least 80%", match: r => r.utilization !== null && r.utilization >= 80 },
+  { id: "review03", label: "ISBN checksum review", match: r => r.isbnChecksum === 'Invalid' },
 ];

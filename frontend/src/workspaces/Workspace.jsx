@@ -11,6 +11,12 @@ export default function Workspace({ config }) {
   const [page, setPage] = useState(0);
   const [size, setSize] = useState(15);
   const [selected, setSelected] = useState(null);
+  const [hidden, setHidden] = useState([]);
+  const [showColumns, setShowColumns] = useState(false);
+  const visibleColumns = config.columns.filter(column => !hidden.includes(column.key));
+  function toggleColumn(key) {
+    setHidden(old => old.includes(key) ? old.filter(item => item !== key) : old.length < config.columns.length - 1 ? [...old, key] : old);
+  }
   const filters = config.filters(rows);
   const filtered = useMemo(() => {
     const predicate = config.filters(rows).find(item => item.id === filter)?.match;
@@ -32,10 +38,18 @@ export default function Workspace({ config }) {
       <label>Filter<select value={filter} onChange={event => { setFilter(event.target.value); setPage(0); }}><option value="all">All records</option>{filters.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
       <label>Page size<select value={size} onChange={event => { setSize(Number(event.target.value)); setPage(0); }}><option>15</option><option>30</option><option>60</option></select></label>
       <button type="button" onClick={() => { setSearch(''); setFilter('all'); setPage(0); }}>Clear filters</button>
-      <button type="button" disabled={!filtered.length || loading || Boolean(error)} onClick={() => exportCsv(config.id, config.columns, filtered)}>Export CSV</button>
+      <button type="button" disabled={!filtered.length || loading || Boolean(error)} onClick={() => exportCsv(config.id, visibleColumns, filtered)}>Export CSV</button>
     </div>
+    <div className="ws-column-controls">
+      <button type="button" aria-expanded={showColumns} onClick={() => setShowColumns(value => !value)}>Choose columns ({visibleColumns.length})</button>
+      {showColumns && <fieldset><legend>Visible table and export columns</legend>
+        {config.columns.map(column => <label key={column.key}><input type="checkbox" checked={!hidden.includes(column.key)} disabled={visibleColumns.length === 1 && !hidden.includes(column.key)} onChange={() => toggleColumn(column.key)} />{column.label}</label>)}
+        <button type="button" onClick={() => setHidden([])}>Show all columns</button>
+      </fieldset>}
+    </div>
+    {config.reviewField && <p>Review indicator: {config.columns.find(column => column.key === config.reviewField)?.label}</p>}
     <p aria-live="polite">{filtered.length} of {rows.length} records</p>
-    <RecordTable rows={filtered.slice(activePage * size, (activePage + 1) * size)} columns={config.columns} sort={sort} onSort={changeSort} onSelect={setSelected} />
+    <RecordTable rows={filtered.slice(activePage * size, (activePage + 1) * size)} columns={visibleColumns} sort={sort} onSort={changeSort} onSelect={setSelected} />
     <nav className="ws-pages" aria-label="Record pages"><button disabled={!activePage} onClick={() => setPage(activePage - 1)}>Previous</button><span>Page {activePage + 1} of {pages}</span><button disabled={activePage + 1 >= pages} onClick={() => setPage(activePage + 1)}>Next</button></nav>
     {detail && <aside className="ws-detail"><header><h3>Record details</h3><button onClick={() => setSelected(null)}>Close</button></header><dl>{config.details(detail).map(item => <React.Fragment key={item.label}><dt>{item.label}</dt><dd>{String(item.value ?? '—')}</dd></React.Fragment>)}</dl></aside>}
     {config.Supplement && <config.Supplement rows={filtered} />}
