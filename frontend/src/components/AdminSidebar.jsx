@@ -21,6 +21,7 @@ export default function AdminSidebar({ activeTab, onSelectTab }) {
           <button
             key={tab.id}
             className={`nav-btn ${isActive ? 'active' : ''}`}
+            aria-current={isActive ? 'page' : undefined}
             onClick={() => onSelectTab(tab.id)}
           >
             <Icon size={19} />
