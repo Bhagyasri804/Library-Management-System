@@ -12,6 +12,7 @@ export async function load() {
     const loanDuration = issued === null || (completed && returned === null) ? null : Math.max(0, (completed ? returned : 0) - issued);
     const returnTiming = completed ? (returned === null || due === null ? 'Unknown' : returned > due ? 'Returned late' : 'Returned on time') : (due === null ? 'Unknown' : due < 0 ? 'Overdue' : 'Open');
     return { ...row,
+      lateDays: due === null || (completed && returned === null) ? null : Math.max(0, (completed ? returned : 0) - due),
       chronology: issued === null || due === null || (completed && returned === null) ? 'Unknown' : due < issued || (completed && returned < issued) || issued > 0 || (completed && returned > 0) ? 'Invalid' : 'Valid', daysLeft, loanDuration, returnTiming, issueMonth: /^\d{4}-\d{2}/.test(row.issueDate || '') ? row.issueDate.slice(0, 7) : 'Unknown' };
   });
 }
