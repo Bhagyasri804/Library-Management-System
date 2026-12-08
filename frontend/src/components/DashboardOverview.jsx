@@ -74,7 +74,20 @@ export default function DashboardOverview({ stats, loading, onNavigate }) {
         {statCards.map((c, i) => {
           const Icon = c.icon;
           return (
-            <div key={i} className="stat-card" onClick={() => onNavigate(c.target)} style={{ cursor: 'pointer' }}>
+            <div
+  key={i}
+  className="stat-card"
+  role="button"
+  tabIndex={0}
+  onClick={() => onNavigate(c.target)}
+  onKeyDown={(e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onNavigate(c.target);
+    }
+  }}
+  style={{ cursor: 'pointer' }}
+>
               <div className="stat-icon" style={{ backgroundColor: c.bg, color: c.color }}>
                 <Icon size={26} />
               </div>
