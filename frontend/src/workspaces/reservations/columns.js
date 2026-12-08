@@ -5,4 +5,7 @@ export const columns = [
   { key: "reservationDate", label: "Reserved" },
   { key: "status", label: "Status" },
   { key: "age", label: "Days since request" },
+  { key: "waitBand", label: "Pending wait band" },
+  { key: "requestedMonth", label: "Request month" },
+  { key: "dateState", label: "Date quality" },
 ];
