@@ -1,0 +1,9 @@
+export const columns = [
+  { key: "bookTitle", label: "Book" },
+  { key: "studentName", label: "Student" },
+  { key: "issueDate", label: "Issued" },
+  { key: "dueDate", label: "Due" },
+  { key: "daysLeft", label: "Days left" },
+  { key: "fineAmount", label: "Fine ($)" },
+  { key: "urgency", label: "Urgency" },
+];
