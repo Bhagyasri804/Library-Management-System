@@ -1,5 +1,6 @@
 import { number } from '../data';
 export const filters = () => [
+  { id: "review05", label: "Duplicate ISBN", match: r => r.isbnCollision === "Repeated ISBN" },
   { id: "out", label: "Out of stock", match: r => r.stockState === 'Out of stock' },
   { id: "low", label: "Low stock", match: r => r.stockState === 'Low stock' },
   { id: "missing", label: "Missing ISBN", match: r => !r.isbn },
