@@ -24,6 +24,7 @@ export default function StudentBrowseBooks({ onActionCompleted }) {
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
   const [bookFilter, setBookFilter] = useState('ALL');
+  const [sortOrder, setSortOrder] = useState('DEFAULT');
   const [reservingId, setReservingId] = useState(null);
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
@@ -55,6 +56,20 @@ export default function StudentBrowseBooks({ onActionCompleted }) {
   const visibleBooks = books.filter(
     (book) => bookFilter === 'ALL' || favoriteBookIds.includes(String(book.id)),
   );
+  const displayedBooks = [...visibleBooks];
+  const getAvailableCopies = (book) => {
+    const copies = Number(book.availableCopies);
+    return Number.isFinite(copies) ? copies : 0;
+  };
+  if (sortOrder === 'TITLE_ASC') {
+    displayedBooks.sort((a, b) => String(a.title ?? '').localeCompare(String(b.title ?? ''), undefined, { sensitivity: 'base' }));
+  } else if (sortOrder === 'TITLE_DESC') {
+    displayedBooks.sort((a, b) => String(b.title ?? '').localeCompare(String(a.title ?? ''), undefined, { sensitivity: 'base' }));
+  } else if (sortOrder === 'MOST_AVAILABLE') {
+    displayedBooks.sort((a, b) => getAvailableCopies(b) - getAvailableCopies(a));
+  } else if (sortOrder === 'LEAST_AVAILABLE') {
+    displayedBooks.sort((a, b) => getAvailableCopies(a) - getAvailableCopies(b));
+  }
 
   const toggleFavorite = (bookId) => {
     const id = String(bookId);
@@ -158,6 +173,21 @@ export default function StudentBrowseBooks({ onActionCompleted }) {
               ))}
             </select>
           </div>
+          <div style={{ width: '220px' }}>
+            <label className="sr-only" htmlFor="book-sort-order">Sort books</label>
+            <select
+              id="book-sort-order"
+              className="input-field"
+              value={sortOrder}
+              onChange={(event) => setSortOrder(event.target.value)}
+            >
+              <option value="DEFAULT">Default Order</option>
+              <option value="TITLE_ASC">Title: A–Z</option>
+              <option value="TITLE_DESC">Title: Z–A</option>
+              <option value="MOST_AVAILABLE">Most Available Copies</option>
+              <option value="LEAST_AVAILABLE">Least Available Copies</option>
+            </select>
+          </div>
         </div>
         <div className="book-browser-filter-footer">
           <div className="book-browser-filter-tabs" role="group" aria-label="Filter books">
@@ -180,10 +210,10 @@ export default function StudentBrowseBooks({ onActionCompleted }) {
           </div>
           <div className="book-browser-count" aria-live="polite">
             {bookFilter === 'FAVOURITES'
-              ? `Showing ${visibleBooks.length} of ${favoriteBookIds.length} favourite book${favoriteBookIds.length === 1 ? '' : 's'}`
-              : visibleBooks.length === 0
+              ? `Showing ${displayedBooks.length} of ${favoriteBookIds.length} favourite book${favoriteBookIds.length === 1 ? '' : 's'}`
+              : displayedBooks.length === 0
                 ? 'No books found'
-                : `Showing ${visibleBooks.length} book${visibleBooks.length !== 1 ? 's' : ''}`}
+                : `Showing ${displayedBooks.length} book${displayedBooks.length !== 1 ? 's' : ''}`}
           </div>
         </div>
       </div>
@@ -225,7 +255,7 @@ export default function StudentBrowseBooks({ onActionCompleted }) {
               </tr>
             </thead>
             <tbody>
-              {visibleBooks.map((book) => {
+              {displayedBooks.map((book) => {
                 const isOutOfStock = book.availableCopies <= 0;
                 const isFavorite = favoriteBookIds.includes(String(book.id));
                 return (
