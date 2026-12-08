@@ -7,7 +7,7 @@ export default {
   id: 'catalog_workspace',
   title: "Catalog audit",
   description: "Review inventory balance, ISBN format, category distribution and copy utilization.",
-  reviewField: "stockCoverage",
+  reviewField: "isbnCollision",
   roles: ['ADMIN'],
   load, columns, filters, metrics, Supplement,
   details: row => columns.map(column => ({ label: column.label, value: row[column.key] })),
