@@ -11,7 +11,7 @@ The backend implements stateless JWT (JSON Web Token) authentication and role-ba
 1. **User Identity & Roles**:
    - `ADMIN`: System administration, user management, global oversight.
    - `LIBRARIAN`: Catalog operations, book issue/return, fines, and student management.
-   - `STUDENT`: Book search, reservations, borrowing history, profile view.
+   - `STUDENT`: Book search, reservations, borrowing history, reading challenges, profile view.
 
 2. **Stateless Security Pipeline**:
    - **`JwtAuthenticationFilter`**: Intercepts incoming HTTP requests, extracts the Bearer token from the `Authorization` header, validates signature and expiration using JJWT, and populates the `SecurityContextHolder`.
@@ -111,6 +111,11 @@ export ADMIN_PASSWORD="YourStrongPassword@2026"
 | `POST` | `/api/student/reservations/{bookId}` | `ROLE_STUDENT` | Reserve unavailable book (fails if copies available or already reserved) |
 | `DELETE` | `/api/student/reservations/{id}` | `ROLE_STUDENT` | Cancel own active reservation |
 | `GET` | `/api/student/fines` | `ROLE_STUDENT` | View itemized fines, overdue penalties, and settlement notes |
+| `GET` | `/api/student/challenges` | `ROLE_STUDENT` | View your active, completed, expired, and historical monthly reading challenges |
+| `POST` | `/api/student/challenges` | `ROLE_STUDENT` | Create this month's books-returned or pages-read challenge (`type`, `target`) |
+| `PUT` | `/api/student/challenges/{id}` | `ROLE_STUDENT` | Update the target of your active challenge |
+| `PATCH` | `/api/student/challenges/{id}/progress` | `ROLE_STUDENT` | Add pages read to your active pages challenge (`pagesRead`) |
+| `POST` | `/api/student/challenges/{id}/complete` | `ROLE_STUDENT` | Confirm a challenge is complete after its target is reached |
 | `GET` | `/api/student/profile` | `ROLE_STUDENT` | View personal profile information |
 | `PUT` | `/api/student/profile` | `ROLE_STUDENT` | Update student name and phone number |
 

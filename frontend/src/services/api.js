@@ -98,6 +98,11 @@ export const api = {
   reserveBook: (bookId) => request(`/student/reservations/${bookId}`, { method: 'POST' }),
   cancelReservation: (id) => request(`/student/reservations/${id}`, { method: 'DELETE' }),
   getStudentFines: () => request('/student/fines'),
+  getReadingChallenges: () => request('/student/challenges'),
+  createReadingChallenge: (challenge) => request('/student/challenges', { method: 'POST', body: JSON.stringify(challenge) }),
+  updateReadingChallenge: (id, challenge) => request(`/student/challenges/${id}`, { method: 'PUT', body: JSON.stringify(challenge) }),
+  addReadingChallengeProgress: (id, pagesRead) => request(`/student/challenges/${id}/progress`, { method: 'PATCH', body: JSON.stringify({ pagesRead }) }),
+  completeReadingChallenge: (id) => request(`/student/challenges/${id}/complete`, { method: 'POST' }),
   getStudentProfile: () => request('/student/profile'),
   updateStudentProfile: (profile) => request('/student/profile', { method: 'PUT', body: JSON.stringify(profile) }),
 };

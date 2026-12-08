@@ -1,5 +1,5 @@
 import React from 'react';
-import { LayoutDashboard, BookOpen, BookMarked, Clock, DollarSign, User } from 'lucide-react';
+import { LayoutDashboard, BookOpen, BookMarked, Clock, DollarSign, Trophy, User } from 'lucide-react';
 
 export default function StudentSidebar({ activeTab, onSelectTab }) {
   const tabs = [
@@ -8,6 +8,7 @@ export default function StudentSidebar({ activeTab, onSelectTab }) {
     { id: 'borrowed', label: 'My Borrowed Books', icon: BookMarked },
     { id: 'reservations', label: 'My Reservations', icon: Clock },
     { id: 'fines', label: 'My Fines', icon: DollarSign },
+    { id: 'challenges', label: 'Reading Challenge', icon: Trophy },
     { id: 'profile', label: 'My Profile', icon: User },
   ];
 
