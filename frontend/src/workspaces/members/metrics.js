@@ -4,4 +4,6 @@ export const metrics = rows => [
   { label: "Active", value: count(rows, r => r.active), note: "Enabled accounts" },
   { label: "Inactive", value: count(rows, r => !r.active), note: "Disabled accounts" },
   { label: "Students", value: count(rows, r => r.role === 'STUDENT'), note: "Student accounts" },
+  { label: "Email review", value: count(rows, r => r.emailState !== 'Format valid'), note: "Missing or malformed email" },
+  { label: "Recent accounts", value: count(rows, r => r.accountAge !== null && r.accountAge <= 30), note: "Joined in the last 30 days" },
 ];

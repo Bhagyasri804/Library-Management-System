@@ -3,5 +3,14 @@ import { number, dayOffset } from '../data';
 export async function load() {
   const records = await api.getStudentBorrowedBooks();
   if (!Array.isArray(records)) throw new Error('Invalid records response');
-  return records.map(row => ({...row, daysLeft: row.returnDate ? null : dayOffset(row.dueDate)}));
+  return records.map(row => {
+    const due = dayOffset(row.dueDate);
+    const returned = dayOffset(row.returnDate);
+    const issued = dayOffset(row.issueDate);
+    const completed = Boolean(row.returnDate);
+    const daysLeft = completed ? null : due;
+    const loanDuration = issued === null || (completed && returned === null) ? null : Math.max(0, (completed ? returned : 0) - issued);
+    const returnTiming = completed ? (returned === null || due === null ? 'Unknown' : returned > due ? 'Returned late' : 'Returned on time') : (due === null ? 'Unknown' : due < 0 ? 'Overdue' : 'Open');
+    return { ...row, daysLeft, loanDuration, returnTiming, issueMonth: /^\d{4}-\d{2}/.test(row.issueDate || '') ? row.issueDate.slice(0, 7) : 'Unknown' };
+  });
 }

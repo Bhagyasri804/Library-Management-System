@@ -1,13 +1,20 @@
 import React from 'react';
-import { number } from '../data';
-const checks = [
-  { label: "Waiting at least seven days", match: r => r.status === 'PENDING' && r.age >= 7 },
-  { label: "Pending requests", match: r => r.status === 'PENDING' },
-  { label: "Missing reservation dates", match: r => r.age === null },
+import Breakdown from '../Breakdown';
+
+const dimensions = [
+  { key: "wait", label: "Pending wait band", value: r => r.waitBand },
+  { key: "month", label: "Request month", value: r => r.requestedMonth },
+  { key: "status", label: "Reservation status", value: r => r.status },
+  { key: "author", label: "Author", value: r => r.bookAuthor },
 ];
+
+const reviewRules = [
+  { key: "long", label: "Long pending requests", match: r => r.status === 'PENDING' && r.age !== null && r.age >= 14, description: "Requests still pending after at least 14 days." },
+  { key: "recent", label: "New pending requests", match: r => r.status === 'PENDING' && r.age !== null && r.age < 3, description: "Requests placed within the last three days." },
+  { key: "dates", label: "Date issues", match: r => r.dateState === 'Check request date', description: "Requests with absent, invalid or future reservation dates." },
+];
+
 export default function Supplement({ rows }) {
-  return <section className="ws-supplement"><h3>Review checklist</h3><p>Counts reflect the currently filtered records.</p><ul>{checks.map(check => {
-    const matches = rows.filter(check.match);
-    return <li key={check.label}><strong>{check.label}: {matches.length}</strong>{matches.length > 0 && <ul>{matches.slice(0, 5).map(row => <li key={row.id}>{row.title || row.bookTitle || row.fullName || `Record ${row.id}`}</li>)}</ul>}</li>;
-  })}</ul></section>;
+  return <Breakdown rows={rows} dimensions={dimensions} reviewRules={reviewRules}
+    title="Reservation activity and waiting bands" recordLabel={r => `${r.bookTitle || 'Unknown book'} — ${r.waitBand}`} />;
 }

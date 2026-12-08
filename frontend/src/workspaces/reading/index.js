@@ -6,7 +6,7 @@ import Supplement from './Supplement';
 export default {
   id: 'reading_workspace',
   title: "Loan history",
-  description: "Review personal reading history and due dates.",
+  description: "Inspect borrowing trends by month, loan duration and on-time return performance.",
   roles: ['STUDENT'],
   load, columns, filters, metrics, Supplement,
   details: row => columns.map(column => ({ label: column.label, value: row[column.key] })),

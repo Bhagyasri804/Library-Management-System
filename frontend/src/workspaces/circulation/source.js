@@ -3,5 +3,10 @@ import { number, dayOffset } from '../data';
 export async function load() {
   const records = await api.getIssuedBooks();
   if (!Array.isArray(records)) throw new Error('Invalid records response');
-  return records.map(row => ({...row, daysLeft: dayOffset(row.dueDate), urgency: dayOffset(row.dueDate) === null ? 'Unknown' : dayOffset(row.dueDate) < 0 ? 'Overdue' : dayOffset(row.dueDate) <= 3 ? 'Due soon' : 'On track'}));
+  return records.map(row => {
+    const daysLeft = dayOffset(row.dueDate);
+    const overdue = daysLeft !== null && daysLeft < 0;
+    const followUp = daysLeft === null ? 'Missing date' : daysLeft <= -14 ? '14+ days overdue' : daysLeft < 0 ? '1–13 days overdue' : daysLeft === 0 ? 'Due today' : daysLeft <= 3 ? 'Due in 1–3 days' : 'Later';
+    return { ...row, daysLeft, urgency: daysLeft === null ? 'Unknown' : overdue ? 'Overdue' : daysLeft <= 3 ? 'Due soon' : 'On track', followUp, contactState: row.studentEmail || row.studentPhone ? 'Contact available' : 'No contact', overdueDuration: overdue ? -daysLeft : 0 };
+  });
 }

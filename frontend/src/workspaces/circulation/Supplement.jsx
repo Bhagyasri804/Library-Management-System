@@ -1,13 +1,21 @@
 import React from 'react';
+import Breakdown from '../Breakdown';
 import { number } from '../data';
-const checks = [
-  { label: "Overdue loans", match: r => r.urgency === 'Overdue' },
-  { label: "Due soon", match: r => r.urgency === 'Due soon' },
-  { label: "Missing due dates", match: r => r.daysLeft === null },
+
+const dimensions = [
+  { key: "follow", label: "Follow-up band", value: r => r.followUp },
+  { key: "contact", label: "Contact readiness", value: r => r.contactState },
+  { key: "fine", label: "Fine status", value: r => number(r.fineAmount) > 0 ? 'Fine reported' : 'No fine' },
+  { key: "date", label: "Due date", value: r => r.dueDate },
 ];
+
+const reviewRules = [
+  { key: "severe", label: "Long overdue", match: r => r.overdueDuration >= 14, description: "Prioritize these open loans for follow-up." },
+  { key: "today", label: "Due today", match: r => r.daysLeft === 0, description: "Loans scheduled to be returned today." },
+  { key: "contact", label: "Missing contact", match: r => r.overdueDuration > 0 && r.contactState === 'No contact', description: "Check borrower contact records before attempting follow-up." },
+];
+
 export default function Supplement({ rows }) {
-  return <section className="ws-supplement"><h3>Review checklist</h3><p>Counts reflect the currently filtered records.</p><ul>{checks.map(check => {
-    const matches = rows.filter(check.match);
-    return <li key={check.label}><strong>{check.label}: {matches.length}</strong>{matches.length > 0 && <ul>{matches.slice(0, 5).map(row => <li key={row.id}>{row.title || row.bookTitle || row.fullName || `Record ${row.id}`}</li>)}</ul>}</li>;
-  })}</ul></section>;
+  return <Breakdown rows={rows} dimensions={dimensions} reviewRules={reviewRules}
+    title="Return workload and follow-up" recordLabel={r => `${r.bookTitle || 'Unknown book'} — ${r.studentName || 'Unknown borrower'}`} />;
 }

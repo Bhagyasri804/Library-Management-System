@@ -1,13 +1,20 @@
 import React from 'react';
-import { number } from '../data';
-const checks = [
-  { label: "Missing phone", match: r => !r.phoneNumber },
-  { label: "Missing email", match: r => !r.email },
-  { label: "Inactive accounts", match: r => !r.active },
+import Breakdown from '../Breakdown';
+
+const dimensions = [
+  { key: "role", label: "Role", value: r => r.role },
+  { key: "status", label: "Account status", value: r => r.accountState },
+  { key: "email", label: "Email format", value: r => r.emailState },
+  { key: "phone", label: "Phone format", value: r => r.phoneState },
 ];
+
+const reviewRules = [
+  { key: "email", label: "Email review", match: r => r.emailState !== 'Format valid', description: "Review email syntax; this does not confirm deliverability." },
+  { key: "phone", label: "Phone review", match: r => r.phoneState !== 'Format valid', description: "Check missing or unusual phone formats." },
+  { key: "new", label: "Recent members", match: r => r.accountAge !== null && r.accountAge <= 30, description: "Accounts created in the last 30 days." },
+];
+
 export default function Supplement({ rows }) {
-  return <section className="ws-supplement"><h3>Review checklist</h3><p>Counts reflect the currently filtered records.</p><ul>{checks.map(check => {
-    const matches = rows.filter(check.match);
-    return <li key={check.label}><strong>{check.label}: {matches.length}</strong>{matches.length > 0 && <ul>{matches.slice(0, 5).map(row => <li key={row.id}>{row.title || row.bookTitle || row.fullName || `Record ${row.id}`}</li>)}</ul>}</li>;
-  })}</ul></section>;
+  return <Breakdown rows={rows} dimensions={dimensions} reviewRules={reviewRules}
+    title="Membership quality and distribution" recordLabel={r => `${r.fullName || 'Unnamed member'} — ${r.role || 'Unknown role'}`} />;
 }
