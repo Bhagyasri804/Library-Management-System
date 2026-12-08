@@ -1,13 +1,20 @@
 import React from 'react';
-import { number } from '../data';
-const checks = [
-  { label: "Overdue items", match: r => !r.returnDate && r.daysLeft !== null && r.daysLeft < 0 },
-  { label: "Due soon", match: r => !r.returnDate && r.daysLeft !== null && r.daysLeft >= 0 && r.daysLeft <= 3 },
-  { label: "Missing due dates", match: r => !r.returnDate && r.daysLeft === null },
+import Breakdown from '../Breakdown';
+
+const dimensions = [
+  { key: "month", label: "Issue month", value: r => r.issueMonth },
+  { key: "timing", label: "Return timing", value: r => r.returnTiming },
+  { key: "author", label: "Author", value: r => r.bookAuthor },
+  { key: "status", label: "Loan status", value: r => r.status },
 ];
+
+const reviewRules = [
+  { key: "late", label: "Returned late", match: r => r.returnTiming === 'Returned late', description: "Completed loans that exceeded their due dates." },
+  { key: "open", label: "Currently overdue", match: r => r.returnTiming === 'Overdue', description: "Open loans that need to be returned." },
+  { key: "long", label: "Long duration", match: r => r.loanDuration !== null && r.loanDuration >= 30, description: "Loans held for at least 30 days, including open loans." },
+];
+
 export default function Supplement({ rows }) {
-  return <section className="ws-supplement"><h3>Review checklist</h3><p>Counts reflect the currently filtered records.</p><ul>{checks.map(check => {
-    const matches = rows.filter(check.match);
-    return <li key={check.label}><strong>{check.label}: {matches.length}</strong>{matches.length > 0 && <ul>{matches.slice(0, 5).map(row => <li key={row.id}>{row.title || row.bookTitle || row.fullName || `Record ${row.id}`}</li>)}</ul>}</li>;
-  })}</ul></section>;
+  return <Breakdown rows={rows} dimensions={dimensions} reviewRules={reviewRules}
+    title="Reading activity and return habits" recordLabel={r => `${r.bookTitle || 'Unknown book'} — ${r.returnTiming}`} />;
 }
