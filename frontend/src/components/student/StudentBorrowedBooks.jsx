@@ -76,6 +76,15 @@ export default function StudentBorrowedBooks() {
     { label: 'Active Loans', value: borrowingInsights.activeLoans, Icon: Clock3 },
     { label: 'On-time Returns', value: borrowingInsights.onTimeReturns, Icon: CheckCircle2 },
   ];
+  const borrowingSummaryMessage = loading && borrowedBooks.length === 0
+    ? 'Loading your borrowing summary...'
+    : borrowedBooks.length === 0
+      ? 'Your borrowing journey starts with your first book!'
+      : borrowingInsights.returnedBooks === 0
+        ? 'Your first return is a great milestone to look forward to. Keep reading!'
+        : borrowingInsights.returnedBooks === 1
+          ? 'Great job returning your first book! Keep the reading momentum going.'
+          : `Great work returning ${borrowingInsights.returnedBooks} books. Keep up the momentum!`;
 
   return (
     <div className="section-container">
@@ -101,6 +110,21 @@ export default function StudentBorrowedBooks() {
           <span>{errorMessage}</span>
         </div>
       )}
+
+      <section className="personal-borrowing-summary" aria-labelledby="personal-borrowing-summary-title">
+        <span className="personal-borrowing-summary-icon" aria-hidden="true">
+          <BookMarked size={21} />
+        </span>
+        <div className="personal-borrowing-summary-content">
+          <h3 id="personal-borrowing-summary-title">Your borrowing journey</h3>
+          <dl className="personal-borrowing-summary-metrics">
+            <div><dt>Total records</dt><dd>{borrowedBooks.length}</dd></div>
+            <div><dt>Active loans</dt><dd>{borrowingInsights.activeLoans}</dd></div>
+            <div><dt>Returned books</dt><dd>{borrowingInsights.returnedBooks}</dd></div>
+          </dl>
+          <p>{borrowingSummaryMessage}</p>
+        </div>
+      </section>
 
       <section className="borrowing-insights" aria-label="Borrowing history insights">
         {insightCards.map(({ label, value, Icon }) => (

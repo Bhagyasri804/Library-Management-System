@@ -1027,6 +1027,70 @@ input, select, textarea {
   margin-bottom: 30px;
 }
 
+.personal-borrowing-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 15px 18px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(110deg, var(--primary-light), var(--bg-card) 70%);
+}
+
+.personal-borrowing-summary-icon {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--primary);
+}
+
+.personal-borrowing-summary-content {
+  min-width: 0;
+}
+
+.personal-borrowing-summary-content h3 {
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.personal-borrowing-summary-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 20px;
+  margin: 5px 0 0;
+}
+
+.personal-borrowing-summary-metrics > div {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.personal-borrowing-summary-metrics dt {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.personal-borrowing-summary-metrics dd {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.personal-borrowing-summary-content > p {
+  margin: 6px 0 0;
+  color: var(--primary-hover);
+  font-size: 0.82rem;
+}
+
 .borrowing-insights {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
