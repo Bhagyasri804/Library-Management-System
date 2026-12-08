@@ -7,4 +7,7 @@ export const columns = [
   { key: "status", label: "Status" },
   { key: "fineAmount", label: "Fine ($)" },
   { key: "daysLeft", label: "Days left" },
+  { key: "loanDuration", label: "Loan duration (days)" },
+  { key: "returnTiming", label: "Return timing" },
+  { key: "issueMonth", label: "Issue month" },
 ];
