@@ -7,4 +7,5 @@ export const filters = () => [
   { id: "emailcheck", label: "Email needs review", match: r => r.emailState !== 'Format valid' },
   { id: "phonecheck", label: "Phone needs review", match: r => r.phoneState !== 'Format valid' },
   { id: "new", label: "Joined in last 30 days", match: r => r.accountAge !== null && r.accountAge <= 30 },
+  { id: "review03", label: "Missing valid contact", match: r => r.contactCompleteness === 'Missing or invalid' },
 ];
