@@ -182,9 +182,10 @@ export default function CategoryManagement({ onActionCompleted }) {
             <form onSubmit={handleSubmit}>
               <div className="modal-body">
                 <div className="form-group">
-                  <label>Category Name *</label>
+                  <label htmlFor="category-name">Category Name *</label>
                   <input
                     type="text"
+                    id="category-name"
                     required
                     className="form-input"
                     value={formData.name}
