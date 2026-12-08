@@ -302,7 +302,7 @@ export default function StudentBrowseBooks({ onActionCompleted }) {
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                           <span className="badge badge-success">Available</span>
                           <span style={{ fontSize: '0.78rem', color: '#16a34a', fontWeight: 500 }}>
-                            {book.availableCopies} copy left
+                            {book.availableCopies} {book.availableCopies === 1 ? 'copy' : 'copies'} available
                           </span>
                         </div>
                       )}
