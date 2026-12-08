@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Award,
@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Clock3,
   FileText,
+  Flame,
   Plus,
   RefreshCw,
   Sparkles,
@@ -64,6 +65,68 @@ const currentMonthLabel = new Date().toLocaleDateString(undefined, {
   month: 'long',
   year: 'numeric',
 });
+const activityStorageKey = 'studentReadingActivityDates';
+
+const getLocalDateKey = (date = new Date()) => (
+  `${String(date.getFullYear()).padStart(4, '0')}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+);
+
+const isValidDateKey = (dateKey) => {
+  if (typeof dateKey !== 'string') return false;
+
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateKey);
+  if (!match) return false;
+
+  const [year, month, day] = match.slice(1).map(Number);
+  const date = new Date(0);
+  date.setUTCFullYear(year, month - 1, day);
+  return date.getUTCFullYear() === year
+    && date.getUTCMonth() === month - 1
+    && date.getUTCDate() === day;
+};
+
+const dateKeyToDayNumber = (dateKey) => {
+  const [year, month, day] = dateKey.split('-').map(Number);
+  const date = new Date(0);
+  date.setUTCFullYear(year, month - 1, day);
+  return Math.floor(date.getTime() / 86400000);
+};
+
+const loadActivityDates = () => {
+  try {
+    const savedDates = window.localStorage.getItem(activityStorageKey);
+    const dates = savedDates ? JSON.parse(savedDates) : [];
+    return Array.isArray(dates)
+      ? [...new Set(dates.filter(isValidDateKey))].sort()
+      : [];
+  } catch {
+    return [];
+  }
+};
+
+const calculateReadingStreaks = (dateKeys) => {
+  const dayNumbers = dateKeys.map(dateKeyToDayNumber).sort((a, b) => a - b);
+  if (dayNumbers.length === 0) return { current: 0, longest: 0 };
+
+  let longest = 1;
+  let consecutive = 1;
+  for (let index = 1; index < dayNumbers.length; index += 1) {
+    const difference = dayNumbers[index] - dayNumbers[index - 1];
+    if (difference === 1) {
+      consecutive += 1;
+      longest = Math.max(longest, consecutive);
+    } else if (difference > 1) {
+      consecutive = 1;
+    }
+  }
+
+  const latestDay = dayNumbers[dayNumbers.length - 1];
+  const todayDay = dateKeyToDayNumber(getLocalDateKey());
+  const current = latestDay === todayDay || latestDay === todayDay - 1
+    ? consecutive
+    : 0;
+  return { current, longest };
+};
 
 const challengeTitle = (challenge) => (
   challenge.type === 'BOOKS' ? 'Books read' : 'Pages read'
@@ -91,6 +154,9 @@ export default function ReadingChallenge() {
   const [target, setTarget] = useState('');
   const [pageDrafts, setPageDrafts] = useState({});
   const [targetDrafts, setTargetDrafts] = useState({});
+  const [activityDates, setActivityDates] = useState(loadActivityDates);
+  const activityDatesRef = useRef(activityDates);
+  const [streakStorageError, setStreakStorageError] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
 
@@ -120,6 +186,22 @@ export default function ReadingChallenge() {
   );
   const activeCount = challenges.filter((challenge) => challenge.status === 'ACTIVE').length;
   const completedCount = challenges.filter((challenge) => challenge.status === 'COMPLETED').length;
+  const readingStreaks = calculateReadingStreaks(activityDates);
+
+  const recordReadingActivity = () => {
+    const today = getLocalDateKey();
+    if (activityDatesRef.current.includes(today)) return;
+
+    const nextDates = [...activityDatesRef.current, today].sort();
+    activityDatesRef.current = nextDates;
+    setActivityDates(nextDates);
+    try {
+      window.localStorage.setItem(activityStorageKey, JSON.stringify(nextDates));
+      setStreakStorageError('');
+    } catch {
+      setStreakStorageError('Reading streak data could not be saved in this browser.');
+    }
+  };
 
   const runAction = async (action, message) => {
     try {
@@ -160,6 +242,7 @@ export default function ReadingChallenge() {
     }
     await runAction(async () => {
       await api.addReadingChallengeProgress(challenge.id, pages);
+      recordReadingActivity();
       setPageDrafts((drafts) => ({ ...drafts, [challenge.id]: '' }));
     }, 'Page progress updated.');
   };
@@ -284,6 +367,28 @@ export default function ReadingChallenge() {
           ))}
         </div>
       </div>
+
+      <section className="reading-streak-summary" aria-label="Reading activity streak">
+        <div className="reading-streak-metrics">
+          <div className="reading-streak-metric">
+            <span className="reading-streak-icon" aria-hidden="true"><Flame size={20} /></span>
+            <div><span>Current streak</span><strong>{readingStreaks.current} days</strong></div>
+          </div>
+          <div className="reading-streak-metric">
+            <span className="reading-streak-icon reading-streak-icon-longest" aria-hidden="true"><Trophy size={18} /></span>
+            <div><span>Longest streak</span><strong>{readingStreaks.longest} days</strong></div>
+          </div>
+        </div>
+        <p className="reading-streak-message">
+          {readingStreaks.current > 0
+            ? 'You’re on a roll! Add page progress today to keep your streak going.'
+            : 'Add page progress to start a new reading streak today.'}
+        </p>
+        <p className="reading-streak-local-note">Activity is saved in this browser only.</p>
+        {streakStorageError && (
+          <p className="reading-streak-storage-error" role="status">{streakStorageError}</p>
+        )}
+      </section>
 
       {loading && challenges.length === 0 ? (
         <div className="card challenge-empty-state">
