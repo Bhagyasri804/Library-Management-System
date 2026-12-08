@@ -4,4 +4,6 @@ export const metrics = rows => [
   { label: "Overdue", value: count(rows, r => r.urgency === 'Overdue'), note: "Follow up with borrowers" },
   { label: "Due soon", value: count(rows, r => r.urgency === 'Due soon'), note: "Within three days" },
   { label: "Fines", value: '$' + sum(rows, 'fineAmount').toFixed(2), note: "Reported penalties" },
+  { label: "Due today", value: count(rows, r => r.daysLeft === 0), note: "Returns scheduled today" },
+  { label: "Long overdue", value: count(rows, r => r.overdueDuration >= 14), note: "At least 14 days past due" },
 ];
