@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { api, setStoredUser } from '../../services/api';
 import { User, Mail, Phone, Shield, CheckCircle, AlertTriangle, Save, RefreshCw } from 'lucide-react';
@@ -153,12 +154,13 @@ export default function StudentProfile({ currentUser, onProfileUpdated }) {
             </div>
 
             <div className="form-group" style={{ marginBottom: '1.75rem' }}>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 500, color: '#334155' }}>
+              <label htmlFor="profile-phone" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 500, color: '#334155' }}>
                 Phone Number
               </label>
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
                 <Phone size={18} style={{ position: 'absolute', left: '12px', color: '#94a3b8' }} />
                 <input
+                  id="profile-phone"
                   type="tel"
                   className="input-field"
                   style={{ paddingLeft: '38px' }}
