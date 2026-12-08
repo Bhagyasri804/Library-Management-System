@@ -207,6 +207,7 @@ export default function LoginModal({ onLoginSuccess }) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your library email"
+                  autoComplete="email"
                 />
               </div>
             </div>
