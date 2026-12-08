@@ -28,10 +28,26 @@ const getDueDateUrgency = (dueDate) => {
   const todayTimestamp = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
   const daysRemaining = Math.round((parsedDueDate.getTime() - todayTimestamp) / 86400000);
 
-  if (daysRemaining < 0) return { label: 'Overdue', badgeClass: 'badge-danger' };
-  if (daysRemaining === 0) return { label: 'Due Today', badgeClass: 'badge-warning' };
-  if (daysRemaining <= 3) return { label: 'Due Soon', badgeClass: 'badge-info' };
-  return { label: 'On Track', badgeClass: 'badge-success' };
+  if (daysRemaining < 0) return { label: 'Overdue', badgeClass: 'badge-danger', daysRemaining };
+  if (daysRemaining === 0) return { label: 'Due Today', badgeClass: 'badge-warning', daysRemaining };
+  if (daysRemaining <= 3) return { label: 'Due Soon', badgeClass: 'badge-info', daysRemaining };
+  return { label: 'On Track', badgeClass: 'badge-success', daysRemaining };
+};
+
+const getDueDateCountdown = (daysRemaining) => {
+  if (daysRemaining === 0) return { label: 'Due today', className: 'is-today' };
+  if (daysRemaining < 0) {
+    const overdueDays = Math.abs(daysRemaining);
+    return {
+      label: `Overdue by ${overdueDays} ${overdueDays === 1 ? 'day' : 'days'}`,
+      className: 'is-overdue',
+    };
+  }
+
+  return {
+    label: `Due in ${daysRemaining} ${daysRemaining === 1 ? 'day' : 'days'}`,
+    className: 'is-upcoming',
+  };
 };
 
 export default function StudentBorrowedBooks() {
@@ -186,6 +202,9 @@ export default function StudentBorrowedBooks() {
               {filteredBooks.map((record) => {
                 const isOverdue = record.overdue;
                 const dueDateUrgency = getDueDateUrgency(record.dueDate);
+                const dueDateCountdown = dueDateUrgency
+                  ? getDueDateCountdown(dueDateUrgency.daysRemaining)
+                  : null;
                 return (
                   <tr key={record.id} style={{ backgroundColor: isOverdue ? '#fff5f5' : 'transparent' }}>
                     <td>
@@ -225,10 +244,15 @@ export default function StudentBorrowedBooks() {
                       {record.status === 'ISSUED' ? (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                           {dueDateUrgency ? (
-                            <span className={`badge ${dueDateUrgency.badgeClass}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                              {dueDateUrgency.label === 'On Track' ? <CheckCircle2 size={12} /> : <Clock size={12} />}
-                              {dueDateUrgency.label}
-                            </span>
+                            <>
+                              <span className={`badge ${dueDateUrgency.badgeClass}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                                {dueDateUrgency.label === 'On Track' ? <CheckCircle2 size={12} /> : <Clock size={12} />}
+                                {dueDateUrgency.label}
+                              </span>
+                              <span className={`due-date-countdown ${dueDateCountdown.className}`}>
+                                {dueDateCountdown.label}
+                              </span>
+                            </>
                           ) : (
                             <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Due date unavailable</span>
                           )}
