@@ -233,7 +233,7 @@ export default function StudentBorrowedBooks() {
                         </span>
                       ) : (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                          <span className="badge badge-success">Returned</span>
+                          <span className="badge badge-success" role="status">Returned</span>
                           <span style={{ fontSize: '0.78rem', color: '#64748b' }}>
                             Returned on: {record.returnDate || 'Completed'}
                           </span>
