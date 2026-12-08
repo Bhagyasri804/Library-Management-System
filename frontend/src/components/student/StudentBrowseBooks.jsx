@@ -1,18 +1,33 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../../services/api';
-import { BookOpen, Clock, CheckCircle, AlertTriangle, RefreshCw, Layers } from 'lucide-react';
+import { BookOpen, Clock, CheckCircle, AlertTriangle, RefreshCw, Heart } from 'lucide-react';
 import ClearableSearchInput from '../ClearableSearchInput';
 import CopyIsbnButton from '../CopyIsbnButton';
 
 export default function StudentBrowseBooks({ onActionCompleted }) {
   const [books, setBooks] = useState([]);
   const [categories, setCategories] = useState([]);
+  const [favoriteBookIds, setFavoriteBookIds] = useState(() => {
+    try {
+      const savedIds = window.localStorage.getItem('studentFavoriteBookIds');
+      const parsedIds = savedIds ? JSON.parse(savedIds) : [];
+      return Array.isArray(parsedIds)
+        ? [...new Set(parsedIds
+          .filter((id) => typeof id === 'string' || typeof id === 'number')
+          .map(String))]
+        : [];
+    } catch {
+      return [];
+    }
+  });
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
+  const [bookFilter, setBookFilter] = useState('ALL');
   const [reservingId, setReservingId] = useState(null);
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+  const [favoriteStorageError, setFavoriteStorageError] = useState('');
 
   const fetchBooksAndCategories = async () => {
     try {
@@ -36,6 +51,25 @@ export default function StudentBrowseBooks({ onActionCompleted }) {
     }, 300);
     return () => clearTimeout(timer);
   }, [search, selectedCategory]);
+
+  const visibleBooks = books.filter(
+    (book) => bookFilter === 'ALL' || favoriteBookIds.includes(String(book.id)),
+  );
+
+  const toggleFavorite = (bookId) => {
+    const id = String(bookId);
+    const nextFavoriteIds = favoriteBookIds.includes(id)
+      ? favoriteBookIds.filter((favoriteId) => favoriteId !== id)
+      : [...favoriteBookIds, id];
+
+    setFavoriteBookIds(nextFavoriteIds);
+    try {
+      window.localStorage.setItem('studentFavoriteBookIds', JSON.stringify(nextFavoriteIds));
+      setFavoriteStorageError('');
+    } catch {
+      setFavoriteStorageError('Unable to save favourites in this browser.');
+    }
+  };
 
   const handleReserve = async (book) => {
     if (!window.confirm(`Would you like to reserve "${book.title}"?\nYou will be notified when a copy is returned.`)) {
@@ -92,6 +126,13 @@ export default function StudentBrowseBooks({ onActionCompleted }) {
         </div>
       )}
 
+      {favoriteStorageError && (
+        <div className="alert alert-danger" role="alert">
+          <AlertTriangle size={20} />
+          <span>{favoriteStorageError}</span>
+        </div>
+      )}
+
       {/* Search and Filters */}
       <div className="card" style={{ marginBottom: '1.5rem', padding: '1.25rem' }}>
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
@@ -118,10 +159,32 @@ export default function StudentBrowseBooks({ onActionCompleted }) {
             </select>
           </div>
         </div>
-        <div style={{ marginTop: '0.75rem', textAlign: 'right', fontSize: '0.88rem', color: '#64748b', fontWeight: 500 }}>
-          {books.length === 0
-            ? 'No books found'
-            : `Showing ${books.length} book${books.length !== 1 ? 's' : ''}`}
+        <div className="book-browser-filter-footer">
+          <div className="book-browser-filter-tabs" role="group" aria-label="Filter books">
+            <button
+              type="button"
+              className={`btn btn-sm ${bookFilter === 'ALL' ? 'btn-primary' : 'btn-secondary'}`}
+              aria-pressed={bookFilter === 'ALL'}
+              onClick={() => setBookFilter('ALL')}
+            >
+              All Books
+            </button>
+            <button
+              type="button"
+              className={`btn btn-sm ${bookFilter === 'FAVOURITES' ? 'btn-primary' : 'btn-secondary'}`}
+              aria-pressed={bookFilter === 'FAVOURITES'}
+              onClick={() => setBookFilter('FAVOURITES')}
+            >
+              Favourites ({favoriteBookIds.length})
+            </button>
+          </div>
+          <div className="book-browser-count" aria-live="polite">
+            {bookFilter === 'FAVOURITES'
+              ? `Showing ${visibleBooks.length} of ${favoriteBookIds.length} favourite book${favoriteBookIds.length === 1 ? '' : 's'}`
+              : visibleBooks.length === 0
+                ? 'No books found'
+                : `Showing ${visibleBooks.length} book${visibleBooks.length !== 1 ? 's' : ''}`}
+          </div>
         </div>
       </div>
 
@@ -131,6 +194,16 @@ export default function StudentBrowseBooks({ onActionCompleted }) {
           <div style={{ textAlign: 'center', padding: '3rem', color: '#64748b' }}>
             <RefreshCw size={32} className="spin" style={{ margin: '0 auto 1rem auto' }} />
             <p>Loading library catalog...</p>
+          </div>
+        ) : bookFilter === 'FAVOURITES' && visibleBooks.length === 0 ? (
+          <div style={{ textAlign: 'center', padding: '3rem', color: '#64748b' }}>
+            <Heart size={44} aria-hidden="true" style={{ color: '#f87171', marginBottom: '1rem' }} />
+            <p style={{ fontWeight: 600, fontSize: '1.1rem' }}>No favourite books found</p>
+            <p style={{ fontSize: '0.9rem', color: '#94a3b8' }}>
+              {favoriteBookIds.length === 0
+                ? 'Tap the heart beside a book title to add it to your favourites.'
+                : 'No favourites match your current search or category. Try adjusting those filters.'}
+            </p>
           </div>
         ) : books.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '3rem', color: '#64748b' }}>
@@ -152,12 +225,25 @@ export default function StudentBrowseBooks({ onActionCompleted }) {
               </tr>
             </thead>
             <tbody>
-              {books.map((book) => {
+              {visibleBooks.map((book) => {
                 const isOutOfStock = book.availableCopies <= 0;
+                const isFavorite = favoriteBookIds.includes(String(book.id));
                 return (
                   <tr key={book.id}>
                     <td>
-                      <div style={{ fontWeight: 600, color: '#0f172a' }}>{book.title}</div>
+                      <div className="book-title-with-favorite">
+                        <div style={{ fontWeight: 600, color: '#0f172a' }}>{book.title}</div>
+                        <button
+                          type="button"
+                          className={`book-favorite-button ${isFavorite ? 'is-favorite' : ''}`}
+                          aria-label={`${isFavorite ? 'Remove' : 'Add'} ${book.title} ${isFavorite ? 'from' : 'to'} favourites`}
+                          aria-pressed={isFavorite}
+                          title={isFavorite ? 'Remove from favourites' : 'Add to favourites'}
+                          onClick={() => toggleFavorite(book.id)}
+                        >
+                          <Heart size={18} fill={isFavorite ? 'currentColor' : 'none'} />
+                        </button>
+                      </div>
                       <div style={{ fontSize: '0.85rem', color: '#64748b' }}>by {book.author}</div>
                       {book.description && (
                         <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginTop: '3px', maxWidth: '420px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>

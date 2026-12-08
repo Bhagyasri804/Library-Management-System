@@ -497,6 +497,66 @@ input, select, textarea {
   overflow: hidden;
 }
 
+.book-browser-filter-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 0.75rem;
+}
+
+.book-browser-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.book-browser-count {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.book-title-with-favorite {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.book-title-with-favorite > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.book-favorite-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.book-favorite-button:hover,
+.book-favorite-button.is-favorite {
+  color: #dc2626;
+}
+
+.book-favorite-button:hover {
+  background: var(--danger-light);
+}
+
+.book-favorite-button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .table-header-bar {
   padding: 20px 24px;
   display: flex;
