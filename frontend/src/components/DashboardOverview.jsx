@@ -64,7 +64,7 @@ export default function DashboardOverview({ stats, loading, onNavigate }) {
         <div>
           <h1 style={{ fontSize: '1.6rem', fontWeight: 800 }}>Admin Dashboard</h1>
           <p style={{ color: '#64748b', fontSize: '0.95rem', marginTop: '4px' }}>
-            Real-time library metrics, inventory counts, and user management.
+            Monitor library performance, track inventory, and manage users.
           </p>
         </div>
         <CurrentDate />
