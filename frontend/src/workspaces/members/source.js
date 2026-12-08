@@ -11,6 +11,7 @@ export async function load() {
     const phoneValid = phoneDigits.length >= 7 && phoneDigits.length <= 15 && /^[+\d\s().-]+$/.test(phone);
     const accountAge = dayOffset(row.createdAt);
     return { ...row,
+      tenureBand: accountAge === null || accountAge > 0 ? 'Unknown' : accountAge >= -30 ? 'First 30 days' : accountAge >= -365 ? '31–365 days' : 'Over one year',
       contactCompleteness: emailValid && phoneValid ? 'Complete' : emailValid || phoneValid ? 'Partial' : 'Missing or invalid', accountState: row.active ? 'Active' : 'Inactive',
       emailState: !email ? 'Missing' : emailValid ? 'Format valid' : 'Check format',
       phoneState: !phone ? 'Missing' : phoneValid ? 'Format valid' : 'Check format',
