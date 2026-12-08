@@ -8,6 +8,7 @@ import {
   FileText,
   Plus,
   RefreshCw,
+  Sparkles,
   Target,
   Trophy,
 } from 'lucide-react';
@@ -32,6 +33,19 @@ const currentMonthLabel = new Date().toLocaleDateString(undefined, {
 const challengeTitle = (challenge) => (
   challenge.type === 'BOOKS' ? 'Books read' : 'Pages read'
 );
+
+const getMotivationalMessage = (challenge) => {
+  const progress = challenge.status === 'COMPLETED'
+    ? 100
+    : Number(challenge.progressPercentage);
+
+  if (progress === 100) return "Congratulations! You've achieved your goal!";
+  if (progress >= 75) return 'Almost there! Your goal is within reach!';
+  if (progress >= 50) return "You're halfway there! Keep it up!";
+  if (progress >= 25) return "Great start! You're building a reading habit!";
+  if (progress > 0) return 'Every small step counts. Keep going!';
+  return 'Start your reading journey today!';
+};
 
 export default function ReadingChallenge() {
   const [challenges, setChallenges] = useState([]);
@@ -274,6 +288,10 @@ export default function ReadingChallenge() {
                   <span>{challenge.progress} of {challenge.target} {isPages ? 'pages' : 'books'}</span>
                   <strong>{challenge.progressPercentage}%</strong>
                 </div>
+                <p className="challenge-motivation">
+                  <Sparkles size={15} aria-hidden="true" />
+                  <span>{getMotivationalMessage(challenge)}</span>
+                </p>
                 {isPages && active && (
                   <form className="challenge-progress-form" onSubmit={(event) => { event.preventDefault(); handlePageUpdate(challenge); }}>
                     <label className="sr-only" htmlFor={`pages-${challenge.id}`}>Add pages read</label>
