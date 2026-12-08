@@ -4,4 +4,6 @@ export const metrics = rows => [
   { label: "Total copies", value: sum(rows, 'totalCopies'), note: "Registered stock" },
   { label: "Available", value: sum(rows, 'availableCopies'), note: "Ready to issue" },
   { label: "Out of stock", value: count(rows, r => r.stockState === 'Out of stock'), note: "Requires stock review" },
+  { label: "Stock discrepancies", value: count(rows, r => r.stockIntegrity === 'Check counts'), note: "Unbalanced or negative copy counts" },
+  { label: "ISBN format issues", value: count(rows, r => r.isbnState !== 'Format valid'), note: "Format review only; not checksum validation" },
 ];

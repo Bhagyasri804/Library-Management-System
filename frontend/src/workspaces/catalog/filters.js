@@ -4,4 +4,7 @@ export const filters = () => [
   { id: "low", label: "Low stock", match: r => r.stockState === 'Low stock' },
   { id: "missing", label: "Missing ISBN", match: r => !r.isbn },
   { id: "inconsistent", label: "Copy count mismatch", match: r => number(r.totalCopies) !== number(r.availableCopies) + number(r.issuedCopies) },
+  { id: "integrity", label: "Check stock counts", match: r => r.stockIntegrity === 'Check counts' },
+  { id: "isbnformat", label: "Check ISBN format", match: r => r.isbnState === 'Check format' },
+  { id: "highuse", label: "Issued at least 80%", match: r => r.utilization !== null && r.utilization >= 80 },
 ];

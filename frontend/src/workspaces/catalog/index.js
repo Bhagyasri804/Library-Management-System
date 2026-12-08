@@ -6,7 +6,7 @@ import Supplement from './Supplement';
 export default {
   id: 'catalog_workspace',
   title: "Catalog audit",
-  description: "Review copy availability and catalog completeness.",
+  description: "Review inventory balance, ISBN format, category distribution and copy utilization.",
   roles: ['ADMIN'],
   load, columns, filters, metrics, Supplement,
   details: row => columns.map(column => ({ label: column.label, value: row[column.key] })),
