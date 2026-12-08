@@ -8,6 +8,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.time.LocalDate;
 
 @Repository
 public interface BorrowRecordRepository extends JpaRepository<BorrowRecord, Long> {
@@ -26,4 +27,7 @@ public interface BorrowRecordRepository extends JpaRepository<BorrowRecord, Long
     List<BorrowRecord> findByStudentIdOrderByCreatedAtDesc(Long studentId);
 
     List<BorrowRecord> findByStudentIdAndStatus(Long studentId, BorrowStatus status);
+
+    long countByStudentIdAndStatusAndReturnDateBetween(Long studentId, BorrowStatus status,
+                                                       LocalDate startDate, LocalDate endDate);
 }

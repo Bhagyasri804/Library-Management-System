@@ -20,6 +20,7 @@ import StudentBorrowedBooks from './components/student/StudentBorrowedBooks';
 import StudentReservations from './components/student/StudentReservations';
 import StudentFines from './components/student/StudentFines';
 import StudentProfile from './components/student/StudentProfile';
+import ReadingChallenge from './components/student/ReadingChallenge';
 
 import LoginModal from './components/LoginModal';
 import ScrollToTopButton from './components/ScrollToTopButton';
@@ -199,6 +200,9 @@ export default function App() {
             )}
             {studentTab === 'fines' && (
               <StudentFines />
+            )}
+            {studentTab === 'challenges' && (
+              <ReadingChallenge />
             )}
             {studentTab === 'profile' && (
               <StudentProfile

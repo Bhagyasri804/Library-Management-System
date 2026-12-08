@@ -1,0 +1,327 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  AlertTriangle,
+  Award,
+  BookOpen,
+  CheckCircle2,
+  Clock3,
+  FileText,
+  Plus,
+  RefreshCw,
+  Target,
+  Trophy,
+} from 'lucide-react';
+import { api } from '../../services/api';
+
+const filters = [
+  { id: 'ALL', label: 'All challenges' },
+  { id: 'ACTIVE', label: 'Active' },
+  { id: 'COMPLETED', label: 'Completed' },
+  { id: 'EXPIRED', label: 'Expired' },
+];
+
+const formatMonth = (date) => new Date(`${date}T12:00:00`).toLocaleDateString(undefined, {
+  month: 'long',
+  year: 'numeric',
+});
+const currentMonthLabel = new Date().toLocaleDateString(undefined, {
+  month: 'long',
+  year: 'numeric',
+});
+
+const challengeTitle = (challenge) => (
+  challenge.type === 'BOOKS' ? 'Books read' : 'Pages read'
+);
+
+export default function ReadingChallenge() {
+  const [challenges, setChallenges] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [filter, setFilter] = useState('ALL');
+  const [type, setType] = useState('BOOKS');
+  const [target, setTarget] = useState('');
+  const [pageDrafts, setPageDrafts] = useState({});
+  const [targetDrafts, setTargetDrafts] = useState({});
+  const [errorMessage, setErrorMessage] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
+
+  const loadChallenges = async () => {
+    try {
+      setLoading(true);
+      setErrorMessage('');
+      setChallenges(await api.getReadingChallenges());
+      return true;
+    } catch (error) {
+      setErrorMessage(error.message || 'Unable to load your reading challenges.');
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadChallenges();
+  }, []);
+
+  const filteredChallenges = useMemo(
+    () => challenges.filter((challenge) => filter === 'ALL' || challenge.status === filter),
+    [challenges, filter],
+  );
+  const activeCount = challenges.filter((challenge) => challenge.status === 'ACTIVE').length;
+  const completedCount = challenges.filter((challenge) => challenge.status === 'COMPLETED').length;
+
+  const runAction = async (action, message) => {
+    try {
+      setSubmitting(true);
+      setErrorMessage('');
+      setSuccessMessage('');
+      await action();
+      if (!await loadChallenges()) return;
+      setSuccessMessage(message);
+    } catch (error) {
+      setErrorMessage(error.message || 'Unable to update your reading challenge.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleCreate = async (event) => {
+    event.preventDefault();
+    const parsedTarget = Number(target);
+    if (!Number.isInteger(parsedTarget) || parsedTarget < 1 || parsedTarget > 1000000) {
+      setErrorMessage('Enter a whole-number target between 1 and 1,000,000.');
+      return;
+    }
+    await runAction(
+      async () => {
+        await api.createReadingChallenge({ type, target: parsedTarget });
+        setTarget('');
+      },
+      'Your monthly challenge has been created.',
+    );
+  };
+
+  const handlePageUpdate = async (challenge) => {
+    const pages = Number(pageDrafts[challenge.id]);
+    if (!Number.isInteger(pages) || pages < 1 || pages > 10000) {
+      setErrorMessage('Enter a whole number of pages from 1 to 10,000.');
+      return;
+    }
+    await runAction(async () => {
+      await api.addReadingChallengeProgress(challenge.id, pages);
+      setPageDrafts((drafts) => ({ ...drafts, [challenge.id]: '' }));
+    }, 'Page progress updated.');
+  };
+
+  const handleTargetUpdate = async (event, challenge) => {
+    event.preventDefault();
+    const nextTarget = Number(targetDrafts[challenge.id] ?? challenge.target);
+    if (!Number.isInteger(nextTarget) || nextTarget < 1 || nextTarget > 1000000) {
+      setErrorMessage('Enter a whole-number target between 1 and 1,000,000.');
+      return;
+    }
+    await runAction(
+      () => api.updateReadingChallenge(challenge.id, { type: challenge.type, target: nextTarget }),
+      'Challenge target updated.',
+    );
+  };
+
+  return (
+    <div className="section-container reading-challenge">
+      <div className="section-header">
+        <div>
+          <h2>Reading Challenge</h2>
+          <p className="section-subtitle">Set a monthly goal, track your reading, and earn achievement badges.</p>
+        </div>
+        <button className="btn btn-secondary" onClick={loadChallenges} disabled={loading}>
+          <RefreshCw size={16} className={loading ? 'spin' : ''} />
+          Refresh
+        </button>
+      </div>
+
+      {errorMessage && (
+        <div className="alert alert-danger" role="alert">
+          <AlertTriangle size={19} />
+          <span>{errorMessage}</span>
+        </div>
+      )}
+      {successMessage && (
+        <div className="alert alert-success" role="status">
+          <CheckCircle2 size={19} />
+          <span>{successMessage}</span>
+        </div>
+      )}
+
+      <section className="challenge-summary" aria-label="Challenge summary">
+        <div className="challenge-summary-card">
+          <span className="challenge-summary-icon"><Target size={20} /></span>
+          <div><strong>{activeCount}</strong><span>Active challenges</span></div>
+        </div>
+        <div className="challenge-summary-card">
+          <span className="challenge-summary-icon challenge-summary-icon-award"><Award size={20} /></span>
+          <div><strong>{completedCount}</strong><span>Badges earned</span></div>
+        </div>
+      </section>
+
+      <section className="card challenge-create-card">
+        <div className="challenge-section-heading">
+          <div>
+            <h3>Create a monthly challenge</h3>
+            <p>Choose one goal for this month. You can have one challenge of each type.</p>
+          </div>
+          <span className="challenge-month-label">{currentMonthLabel}</span>
+        </div>
+        <form className="challenge-create-form" onSubmit={handleCreate}>
+          <label className="form-group">
+            <span>Challenge type</span>
+            <select className="form-select" value={type} onChange={(event) => setType(event.target.value)}>
+              <option value="BOOKS">Books returned</option>
+              <option value="PAGES">Pages read</option>
+            </select>
+          </label>
+          <label className="form-group">
+            <span>{type === 'BOOKS' ? 'Books target' : 'Pages target'}</span>
+            <input
+              className="form-input"
+              type="number"
+              min="1"
+              max="1000000"
+              step="1"
+              required
+              value={target}
+              onChange={(event) => setTarget(event.target.value)}
+              placeholder={type === 'BOOKS' ? 'e.g. 4 books' : 'e.g. 500 pages'}
+            />
+          </label>
+          <button className="btn btn-primary challenge-create-button" type="submit" disabled={submitting}>
+            <Plus size={17} /> Create challenge
+          </button>
+        </form>
+      </section>
+
+      <div className="challenge-list-heading">
+        <div>
+          <h3>Your challenges</h3>
+          <p className="section-subtitle">Progress is calculated from returned books and your page updates.</p>
+        </div>
+        <div className="challenge-filters" role="group" aria-label="Filter challenges">
+          {filters.map((item) => (
+            <button
+              type="button"
+              key={item.id}
+              className={`btn btn-sm ${filter === item.id ? 'btn-primary' : 'btn-secondary'}`}
+              onClick={() => setFilter(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {loading && challenges.length === 0 ? (
+        <div className="card challenge-empty-state">
+          <RefreshCw size={30} className="spin" />
+          <p>Loading your challenges...</p>
+        </div>
+      ) : filteredChallenges.length === 0 ? (
+        <div className="card challenge-empty-state">
+          <BookOpen size={42} />
+          <h3>{filter === 'ALL' ? 'Your reading journey starts here' : `No ${filter.toLowerCase()} challenges`}</h3>
+          <p>
+            {filter === 'ALL'
+              ? 'Create a monthly books or pages goal above to start tracking your progress.'
+              : 'Challenges in this category will appear here as your reading journey continues.'}
+          </p>
+        </div>
+      ) : (
+        <div className="challenge-grid">
+          {filteredChallenges.map((challenge) => {
+            const isPages = challenge.type === 'PAGES';
+            const complete = challenge.status === 'COMPLETED';
+            const active = challenge.status === 'ACTIVE';
+            const Icon = isPages ? FileText : BookOpen;
+            return (
+              <article className="card challenge-card" key={challenge.id}>
+                <div className="challenge-card-heading">
+                  <span className={`challenge-type-icon ${complete ? 'is-complete' : ''}`}><Icon size={20} /></span>
+                  <span className={`badge ${complete ? 'badge-success' : active ? 'badge-primary' : 'badge-warning'}`}>
+                    {challenge.status.toLowerCase()}
+                  </span>
+                </div>
+                <p className="challenge-card-month">{formatMonth(challenge.startDate)}</p>
+                <h3>{challengeTitle(challenge)}</h3>
+                {complete ? (
+                  <div className="challenge-achievement">
+                    <Trophy size={19} />
+                    <span>Achievement unlocked</span>
+                  </div>
+                ) : (
+                  <p className="challenge-remaining">
+                    {challenge.remaining} {isPages ? 'pages' : 'books'} left to reach your goal
+                  </p>
+                )}
+                <div
+                  className="challenge-progress-track"
+                  role="progressbar"
+                  aria-label={`${challengeTitle(challenge)} progress`}
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow={challenge.progressPercentage}
+                >
+                  <div className="challenge-progress-fill" style={{ width: `${challenge.progressPercentage}%` }} />
+                </div>
+                <div className="challenge-progress-label">
+                  <span>{challenge.progress} of {challenge.target} {isPages ? 'pages' : 'books'}</span>
+                  <strong>{challenge.progressPercentage}%</strong>
+                </div>
+                {isPages && active && (
+                  <form className="challenge-progress-form" onSubmit={(event) => { event.preventDefault(); handlePageUpdate(challenge); }}>
+                    <label className="sr-only" htmlFor={`pages-${challenge.id}`}>Add pages read</label>
+                    <input
+                      id={`pages-${challenge.id}`}
+                      className="form-input"
+                      type="number"
+                      min="1"
+                      max="10000"
+                      step="1"
+                      required
+                      value={pageDrafts[challenge.id] || ''}
+                      onChange={(event) => setPageDrafts((drafts) => ({ ...drafts, [challenge.id]: event.target.value }))}
+                      placeholder="Pages read"
+                    />
+                    <button className="btn btn-primary btn-sm" type="submit" disabled={submitting}>
+                      Add pages
+                    </button>
+                  </form>
+                )}
+                {active && (
+                  <details className="challenge-adjust-target">
+                    <summary>Adjust target</summary>
+                    <form onSubmit={(event) => handleTargetUpdate(event, challenge)}>
+                      <label className="sr-only" htmlFor={`target-${challenge.id}`}>New target</label>
+                      <input
+                        id={`target-${challenge.id}`}
+                        className="form-input"
+                        type="number"
+                        min="1"
+                        max="1000000"
+                        step="1"
+                        required
+                        value={targetDrafts[challenge.id] ?? challenge.target}
+                        onChange={(event) => setTargetDrafts((drafts) => ({ ...drafts, [challenge.id]: event.target.value }))}
+                      />
+                      <button className="btn btn-secondary btn-sm" type="submit" disabled={submitting}>Save target</button>
+                    </form>
+                  </details>
+                )}
+                {challenge.status === 'EXPIRED' && (
+                  <p className="challenge-expired-note"><Clock3 size={15} /> Challenge period ended</p>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

@@ -13,6 +13,7 @@ import com.library.management.model.User;
 import com.library.management.repository.BookRepository;
 import com.library.management.repository.BorrowRecordRepository;
 import com.library.management.repository.CategoryRepository;
+import com.library.management.repository.ReadingChallengeRepository;
 import com.library.management.repository.ReservationRepository;
 import com.library.management.repository.UserRepository;
 import com.library.management.security.JwtTokenProvider;
@@ -35,6 +36,8 @@ import static org.springframework.security.test.web.servlet.setup.SecurityMockMv
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -61,6 +64,9 @@ public class StudentIntegrationTest {
     private ReservationRepository reservationRepository;
 
     @Autowired
+    private ReadingChallengeRepository readingChallengeRepository;
+
+    @Autowired
     private PasswordEncoder passwordEncoder;
 
     @Autowired
@@ -82,6 +88,7 @@ public class StudentIntegrationTest {
                 .build();
 
         reservationRepository.deleteAll();
+        readingChallengeRepository.deleteAll();
         borrowRecordRepository.deleteAll();
         bookRepository.deleteAll();
         userRepository.deleteAll();
@@ -259,6 +266,129 @@ public class StudentIntegrationTest {
         // Bob attempts to cancel Alice's reservation -> 403 Forbidden
         mockMvc.perform(delete("/api/student/reservations/" + reservation.getId())
                         .header("Authorization", "Bearer " + bobToken))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    public void testReadingChallengeTracksReturnedBooksForChallengeMonth() throws Exception {
+        String request = "{\"type\":\"BOOKS\",\"target\":1}";
+        String response = mockMvc.perform(post("/api/student/challenges")
+                        .header("Authorization", "Bearer " + studentToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(request))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.progress", equalTo(0)))
+                .andExpect(jsonPath("$.status", equalTo("ACTIVE")))
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+        Long challengeId = objectMapper.readTree(response).get("id").asLong();
+
+        mockMvc.perform(post("/api/student/challenges")
+                        .header("Authorization", "Bearer " + studentToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(request))
+                .andExpect(status().isBadRequest());
+
+        BorrowRecord returnedThisMonth = new BorrowRecord(availableBook, testStudent,
+                LocalDate.now().minusDays(3), LocalDate.now().plusDays(11));
+        returnedThisMonth.setStatus(BorrowStatus.RETURNED);
+        returnedThisMonth.setReturnDate(LocalDate.now());
+        borrowRecordRepository.save(returnedThisMonth);
+
+        BorrowRecord returnedLastMonth = new BorrowRecord(availableBook, testStudent,
+                LocalDate.now().minusMonths(1).minusDays(3), LocalDate.now().minusMonths(1).plusDays(11));
+        returnedLastMonth.setStatus(BorrowStatus.RETURNED);
+        returnedLastMonth.setReturnDate(LocalDate.now().minusMonths(1));
+        borrowRecordRepository.save(returnedLastMonth);
+
+        mockMvc.perform(get("/api/student/challenges")
+                        .header("Authorization", "Bearer " + studentToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id", equalTo(challengeId.intValue())))
+                .andExpect(jsonPath("$[0].progress", equalTo(1)))
+                .andExpect(jsonPath("$[0].remaining", equalTo(0)))
+                .andExpect(jsonPath("$[0].progressPercentage", equalTo(100)))
+                .andExpect(jsonPath("$[0].status", equalTo("COMPLETED")))
+                .andExpect(jsonPath("$[0].badgeEarned", equalTo(true)));
+    }
+
+    @Test
+    public void testPageChallengeProgressValidationAndCompletion() throws Exception {
+        String response = mockMvc.perform(post("/api/student/challenges")
+                        .header("Authorization", "Bearer " + studentToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"type\":\"PAGES\",\"target\":20}"))
+                .andExpect(status().isCreated())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+        Long challengeId = objectMapper.readTree(response).get("id").asLong();
+
+        mockMvc.perform(put("/api/student/challenges/" + challengeId)
+                        .header("Authorization", "Bearer " + studentToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"type\":\"PAGES\",\"target\":25}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.target", equalTo(25)));
+
+        mockMvc.perform(patch("/api/student/challenges/" + challengeId + "/progress")
+                        .header("Authorization", "Bearer " + studentToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"pagesRead\":-1}"))
+                .andExpect(status().isBadRequest());
+
+        mockMvc.perform(patch("/api/student/challenges/" + challengeId + "/progress")
+                        .header("Authorization", "Bearer " + studentToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"pagesRead\":25}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.progress", equalTo(25)))
+                .andExpect(jsonPath("$.progressPercentage", equalTo(100)))
+                .andExpect(jsonPath("$.status", equalTo("COMPLETED")))
+                .andExpect(jsonPath("$.badgeEarned", equalTo(true)));
+
+        mockMvc.perform(post("/api/student/challenges/" + challengeId + "/complete")
+                        .header("Authorization", "Bearer " + studentToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status", equalTo("COMPLETED")));
+    }
+
+    @Test
+    public void testReadingChallengesArePrivateAndTargetsAreValidated() throws Exception {
+        mockMvc.perform(post("/api/student/challenges")
+                        .header("Authorization", "Bearer " + studentToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"type\":\"BOOKS\",\"target\":0}"))
+                .andExpect(status().isBadRequest());
+
+        String response = mockMvc.perform(post("/api/student/challenges")
+                        .header("Authorization", "Bearer " + studentToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"type\":\"BOOKS\",\"target\":2}"))
+                .andExpect(status().isCreated())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+        Long challengeId = objectMapper.readTree(response).get("id").asLong();
+
+        User anotherStudent = new User();
+        anotherStudent.setFullName("Bob Student");
+        anotherStudent.setEmail("bob.student@univ.edu");
+        anotherStudent.setPassword(passwordEncoder.encode("Bob@123"));
+        anotherStudent.setRole(Role.STUDENT);
+        anotherStudent = userRepository.save(anotherStudent);
+        String anotherStudentToken = jwtTokenProvider.generateToken(anotherStudent);
+
+        mockMvc.perform(get("/api/student/challenges")
+                        .header("Authorization", "Bearer " + anotherStudentToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()", equalTo(0)));
+
+        mockMvc.perform(put("/api/student/challenges/" + challengeId)
+                        .header("Authorization", "Bearer " + anotherStudentToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"type\":\"BOOKS\",\"target\":3}"))
                 .andExpect(status().isForbidden());
     }
 
