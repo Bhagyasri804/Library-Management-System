@@ -6,4 +6,5 @@ export const metrics = rows => [
   { label: "Fines", value: '$' + sum(rows, 'fineAmount').toFixed(2), note: "Reported penalties" },
   { label: "On-time returns", value: count(rows, r => r.returnTiming === 'Returned on time'), note: "Completed by due date" },
   { label: "Late returns", value: count(rows, r => r.returnTiming === 'Returned late'), note: "Completed after due date" },
+  { label: "Invalid loan chronology", value: count(rows, r => r.chronology === 'Invalid'), note: "Review future issue or return dates and dates in the wrong order." },
 ];
