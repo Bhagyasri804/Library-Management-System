@@ -376,6 +376,64 @@ input, select, textarea {
   opacity: 0.6;
 }
 
+.library-availability-overview {
+  padding: 20px;
+  margin-bottom: 2rem;
+}
+
+.library-availability-heading {
+  margin-bottom: 14px;
+}
+
+.library-availability-heading h2 {
+  color: var(--text-main);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.library-availability-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.library-availability-metrics > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+
+.library-availability-metrics span {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.library-availability-metrics strong {
+  color: var(--text-main);
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.library-availability-progress {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--bg-subtle);
+}
+
+.library-availability-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transition: width 0.25s ease;
+}
+
 .daily-book-message,
 .daily-book-message-block {
   display: flex;
