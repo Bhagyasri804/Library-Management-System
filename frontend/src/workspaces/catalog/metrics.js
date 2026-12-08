@@ -7,4 +7,5 @@ export const metrics = rows => [
   { label: "Stock discrepancies", value: count(rows, r => r.stockIntegrity === 'Check counts'), note: "Unbalanced or negative copy counts" },
   { label: "ISBN format issues", value: count(rows, r => r.isbnState !== 'Format valid'), note: "Format review only; not checksum validation" },
   { label: "ISBN checksum review", value: count(rows, r => r.isbnChecksum === 'Invalid'), note: "Identify titles with invalid ISBN checksums before catalog corrections." },
+  { label: "Limited availability", value: count(rows, r => r.stockCoverage === 'Below 25%' || r.stockCoverage === 'No available copies'), note: "Review titles with no available copies or less than one quarter of stock available." },
 ];
