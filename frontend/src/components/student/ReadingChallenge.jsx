@@ -187,6 +187,7 @@ export default function ReadingChallenge() {
   const activeCount = challenges.filter((challenge) => challenge.status === 'ACTIVE').length;
   const completedCount = challenges.filter((challenge) => challenge.status === 'COMPLETED').length;
   const readingStreaks = calculateReadingStreaks(activityDates);
+  const hasLoggedReadingToday = activityDates.includes(getLocalDateKey());
 
   const recordReadingActivity = () => {
     const today = getLocalDateKey();
@@ -388,6 +389,31 @@ export default function ReadingChallenge() {
         {streakStorageError && (
           <p className="reading-streak-storage-error" role="status">{streakStorageError}</p>
         )}
+      </section>
+
+      <section
+        className={`daily-reading-reminder ${hasLoggedReadingToday ? 'is-complete' : ''}`}
+        aria-labelledby="daily-reading-reminder-heading"
+        aria-live="polite"
+      >
+        <span className="daily-reading-reminder-icon" aria-hidden="true">
+          {hasLoggedReadingToday ? <CheckCircle2 size={20} /> : <BookOpen size={20} />}
+        </span>
+        <div className="daily-reading-reminder-content">
+          <h3 id="daily-reading-reminder-heading">Daily Reading Reminder</h3>
+          <p>
+            {hasLoggedReadingToday
+              ? "Today's reading goal updated!"
+              : "You haven't logged your reading today! Add some pages to keep building your habit."}
+          </p>
+        </div>
+        <div className="daily-reading-reminder-streak">
+          <span>Current streak</span>
+          <strong>
+            <Flame size={15} aria-hidden="true" />
+            {readingStreaks.current} {readingStreaks.current === 1 ? 'day' : 'days'}
+          </strong>
+        </div>
       </section>
 
       {loading && challenges.length === 0 ? (
