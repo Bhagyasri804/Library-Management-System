@@ -938,6 +938,52 @@ input, select, textarea {
   margin-bottom: 30px;
 }
 
+.borrowing-insights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.borrowing-insight-card {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.borrowing-insight-icon {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.borrowing-insight-card > div {
+  display: grid;
+  min-width: 0;
+}
+
+.borrowing-insight-card strong {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.borrowing-insight-card > div span {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
 .challenge-section-heading,
 .challenge-list-heading {
   display: flex;
