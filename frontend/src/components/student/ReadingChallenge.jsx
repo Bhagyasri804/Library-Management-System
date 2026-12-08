@@ -254,6 +254,27 @@ export default function ReadingChallenge() {
             const complete = challenge.status === 'COMPLETED';
             const active = challenge.status === 'ACTIVE';
             const Icon = isPages ? FileText : BookOpen;
+            const rawProgressPercentage = challenge.progressPercentage;
+            const progressPercentage = Number(rawProgressPercentage);
+            const hasValidProgressPercentage = rawProgressPercentage !== null
+              && rawProgressPercentage !== undefined
+              && rawProgressPercentage !== ''
+              && Number.isFinite(progressPercentage);
+            const remainingPercentage = hasValidProgressPercentage
+              ? Math.min(100, Math.max(0, 100 - progressPercentage))
+              : null;
+            const rawRemaining = challenge.remaining;
+            const remaining = Number(rawRemaining);
+            const hasValidRemaining = rawRemaining !== null
+              && rawRemaining !== undefined
+              && rawRemaining !== ''
+              && Number.isFinite(remaining)
+              && remaining >= 0;
+            const remainingPercentageLabel = remainingPercentage === null
+              ? null
+              : Number.isInteger(remainingPercentage)
+                ? remainingPercentage
+                : remainingPercentage.toFixed(1);
             return (
               <article className="card challenge-card" key={challenge.id}>
                 <div className="challenge-card-heading">
@@ -271,7 +292,9 @@ export default function ReadingChallenge() {
                   </div>
                 ) : (
                   <p className="challenge-remaining">
-                    {challenge.remaining} {isPages ? 'pages' : 'books'} left to reach your goal
+                    {hasValidRemaining
+                      ? `${remaining} ${isPages ? 'pages' : 'books'} left to reach your goal`
+                      : `Remaining ${isPages ? 'pages' : 'books'} unavailable`}
                   </p>
                 )}
                 <div
@@ -292,6 +315,25 @@ export default function ReadingChallenge() {
                   <Sparkles size={15} aria-hidden="true" />
                   <span>{getMotivationalMessage(challenge)}</span>
                 </p>
+                {active && remainingPercentage !== null && (
+                  <div className="challenge-remaining-indicator">
+                    <span>{remainingPercentageLabel}% left to reach your goal</span>
+                    <div
+                      className="challenge-remaining-track"
+                      role="progressbar"
+                      aria-label={`${challengeTitle(challenge)} remaining goal`}
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow={remainingPercentage}
+                      aria-valuetext={`${remainingPercentageLabel}% of goal remaining`}
+                    >
+                      <div
+                        className="challenge-remaining-fill"
+                        style={{ width: `${remainingPercentage}%` }}
+                      />
+                    </div>
+                  </div>
+                )}
                 {isPages && active && (
                   <form className="challenge-progress-form" onSubmit={(event) => { event.preventDefault(); handlePageUpdate(challenge); }}>
                     <label className="sr-only" htmlFor={`pages-${challenge.id}`}>Add pages read</label>
