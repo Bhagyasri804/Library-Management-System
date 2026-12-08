@@ -9,4 +9,5 @@ export const columns = [
   { key: "requestedMonth", label: "Request month" },
   { key: "dateState", label: "Date quality" },
   { key: "requestPriority", label: "Personal request priority" },
+  { key: "requestAgeBand", label: "Request age band" },
 ];
