@@ -30,3 +30,8 @@
 .ws-supplement ul { padding-left: 1.3rem; }
 .ws-supplement li { margin: .5rem 0; }
 @media(max-width:600px) { .ws-controls label { width: 100%; } .ws-controls input,.ws-controls select { width: 100%; } .ws-detail dl { grid-template-columns: 1fr; } }
+
+.ws-column-controls { margin: 1rem 0; }
+.ws-column-controls fieldset { display: flex; flex-wrap: wrap; gap: 0.75rem; border: 1px solid #cbd5e1; padding: 1rem; border-radius: 0.5rem; }
+.ws-column-controls label { display: inline-flex; align-items: center; gap: 0.4rem; }
+.ws-column-controls input { width: auto; margin: 0; }
