@@ -10,4 +10,5 @@ export const columns = [
   { key: "contactState", label: "Contact readiness" },
   { key: "overdueDuration", label: "Overdue days" },
   { key: "dateSequence", label: "Loan date sequence" },
+  { key: "dueWindow", label: "Due window" },
 ];
