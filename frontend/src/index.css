@@ -610,6 +610,32 @@ input, select, textarea {
   outline-offset: 2px;
 }
 
+.due-date-countdown {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.due-date-countdown.is-overdue {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.due-date-countdown.is-today {
+  background: var(--warning-light);
+  color: var(--warning);
+}
+
+.due-date-countdown.is-upcoming {
+  background: var(--secondary-light);
+  color: var(--secondary-strong);
+}
+
 .table-header-bar {
   padding: 20px 24px;
   display: flex;
