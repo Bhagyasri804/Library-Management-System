@@ -6,7 +6,7 @@ import Supplement from './Supplement';
 export default {
   id: 'members_workspace',
   title: "Member audit",
-  description: "Inspect account status and contact information.",
+  description: "Review account age, role distribution and contact format completeness.",
   roles: ['ADMIN'],
   load, columns, filters, metrics, Supplement,
   details: row => columns.map(column => ({ label: column.label, value: row[column.key] })),
