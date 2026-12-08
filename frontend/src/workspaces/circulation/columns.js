@@ -9,4 +9,5 @@ export const columns = [
   { key: "followUp", label: "Follow-up band" },
   { key: "contactState", label: "Contact readiness" },
   { key: "overdueDuration", label: "Overdue days" },
+  { key: "dateSequence", label: "Loan date sequence" },
 ];
