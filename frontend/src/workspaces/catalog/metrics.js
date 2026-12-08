@@ -1,5 +1,6 @@
 import { sum, count } from '../data';
 export const metrics = rows => [
+  { label: "Duplicate ISBN", value: rows.filter(r => r.isbnCollision === "Repeated ISBN").length, note: "Repeated ISBNs require review before combining catalog entries." },
   { label: "Titles", value: rows.length, note: "Matching catalog records" },
   { label: "Total copies", value: sum(rows, 'totalCopies'), note: "Registered stock" },
   { label: "Available", value: sum(rows, 'availableCopies'), note: "Ready to issue" },
