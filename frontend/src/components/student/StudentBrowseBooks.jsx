@@ -160,8 +160,7 @@ export default function StudentBrowseBooks({ onActionCompleted }) {
             inputStyle={{ paddingLeft: '38px' }}
             wrapperStyle={{ flex: 1, minWidth: '260px' }}
           />
-
-          <div style={{ width: '220px' }}>
+          <div style={{ flex: '1 1 180px', minWidth: 0 }}>
             <select
               className="input-field"
               value={selectedCategory}
@@ -173,7 +172,7 @@ export default function StudentBrowseBooks({ onActionCompleted }) {
               ))}
             </select>
           </div>
-          <div style={{ width: '220px' }}>
+          <div style={{ flex: '1 1 180px', minWidth: 0 }}>
             <label className="sr-only" htmlFor="book-sort-order">Sort books</label>
             <select
               id="book-sort-order"
