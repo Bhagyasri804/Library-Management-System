@@ -30,4 +30,10 @@ public interface BorrowRecordRepository extends JpaRepository<BorrowRecord, Long
 
     long countByStudentIdAndStatusAndReturnDateBetween(Long studentId, BorrowStatus status,
                                                        LocalDate startDate, LocalDate endDate);
+
+    @Query("SELECT r.book.id AS bookId, r.issueDate AS activityDate, COUNT(r.id) AS borrowCount " +
+           "FROM BorrowRecord r WHERE r.issueDate BETWEEN :startDate AND :endDate " +
+           "GROUP BY r.book.id, r.issueDate")
+    List<BookDailyBorrowProjection> aggregateDailyBorrowingByBook(
+            @Param("startDate") LocalDate startDate, @Param("endDate") LocalDate endDate);
 }

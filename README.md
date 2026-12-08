@@ -85,6 +85,12 @@ export ADMIN_PASSWORD="YourStrongPassword@2026"
 |---|---|---|---|
 | `GET` | `/api/admin/dashboard` | `ROLE_ADMIN` | Admin summary and modules |
 | `GET` | `/api/admin/stats` | `ROLE_ADMIN` | Stats: Total books, students, librarians, available/issued copies |
+| `GET` | `/api/admin/intelligence/overview?days=90&months=6` | `ROLE_ADMIN` | Demand, stock risk, trend, purchase and underutilized-book dashboard data |
+| `GET` | `/api/admin/intelligence/demand?days=90` | `ROLE_ADMIN` | Borrow-frequency ranking; `days` is 30, 90, or 180 |
+| `GET` | `/api/admin/intelligence/stock-risks?days=90` | `ROLE_ADMIN` | Stock-risk score and explanation per book |
+| `GET` | `/api/admin/intelligence/trends?months=6` | `ROLE_ADMIN` | Monthly issue-date totals and demand direction (3–24 months) |
+| `GET` | `/api/admin/intelligence/purchase-recommendations?days=90` | `ROLE_ADMIN` | Advisory additional-copy recommendations |
+| `GET` | `/api/admin/intelligence/underutilized?days=90` | `ROLE_ADMIN` | Low-activity books, distinguishing recently added titles |
 | `GET` | `/api/admin/books` | `ROLE_ADMIN` | View & search all books |
 | `POST` | `/api/admin/books` | `ROLE_ADMIN` | Add a new book |
 | `PUT` | `/api/admin/books/{id}` | `ROLE_ADMIN` | Edit book details & copies |
@@ -118,6 +124,8 @@ export ADMIN_PASSWORD="YourStrongPassword@2026"
 | `POST` | `/api/student/challenges/{id}/complete` | `ROLE_STUDENT` | Confirm a challenge is complete after its target is reached |
 | `GET` | `/api/student/profile` | `ROLE_STUDENT` | View personal profile information |
 | `PUT` | `/api/student/profile` | `ROLE_STUDENT` | Update student name and phone number |
+
+Intelligence reports aggregate borrow records by `issueDate` and non-cancelled reservations by `reservationDate`. Stock risk uses demand pressure multiplied by a stock-scarcity factor; recommendation results are advisory and never update inventory.
 
 ---
 

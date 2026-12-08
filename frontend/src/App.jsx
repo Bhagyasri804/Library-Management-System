@@ -5,6 +5,7 @@ import DashboardOverview from './components/DashboardOverview';
 import BookManagement from './components/BookManagement';
 import CategoryManagement from './components/CategoryManagement';
 import UserManagement from './components/UserManagement';
+import SmartLibraryIntelligence from './components/SmartLibraryIntelligence';
 
 import LibrarianSidebar from './components/librarian/LibrarianSidebar';
 import LibrarianOverview from './components/librarian/LibrarianOverview';
@@ -283,6 +284,7 @@ export default function App() {
               {adminTab === 'books' && <BookManagement onActionCompleted={fetchAdminStats} />}
               {adminTab === 'categories' && <CategoryManagement onActionCompleted={fetchAdminStats} />}
               {adminTab === 'users' && <UserManagement onActionCompleted={fetchAdminStats} />}
+              {adminTab === 'intelligence' && <SmartLibraryIntelligence />}
             </main>
           </>
         )}

@@ -30,4 +30,9 @@ public interface BookRepository extends JpaRepository<Book, Long> {
 
     @Query("SELECT COALESCE(SUM(b.availableCopies), 0) FROM Book b")
     long sumAvailableCopies();
+
+    @Query("SELECT b.id AS id, b.title AS title, b.author AS author, b.isbn AS isbn, " +
+           "b.totalCopies AS totalCopies, b.availableCopies AS availableCopies, b.createdAt AS createdAt " +
+           "FROM Book b")
+    List<BookInventoryProjection> findAllInventoryProjections();
 }
