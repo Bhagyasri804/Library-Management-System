@@ -11,4 +11,5 @@ export const columns = [
   { key: "returnTiming", label: "Return timing" },
   { key: "issueMonth", label: "Issue month" },
   { key: "chronology", label: "Loan chronology" },
+  { key: "lateDays", label: "Days past due" },
 ];
