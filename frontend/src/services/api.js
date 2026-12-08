@@ -56,6 +56,14 @@ export const api = {
 
   // Admin Stats
   getAdminStats: () => request('/admin/stats'),
+  getLibraryIntelligenceOverview: (days = 90, months = 6) =>
+    request(`/admin/intelligence/overview?days=${days}&months=${months}`),
+  getBookDemand: (days = 90) => request(`/admin/intelligence/demand?days=${days}`),
+  getBookStockRisks: (days = 90) => request(`/admin/intelligence/stock-risks?days=${days}`),
+  getBorrowingTrends: (months = 6) => request(`/admin/intelligence/trends?months=${months}`),
+  getPurchaseRecommendations: (days = 90) =>
+    request(`/admin/intelligence/purchase-recommendations?days=${days}`),
+  getUnderutilizedBooks: (days = 90) => request(`/admin/intelligence/underutilized?days=${days}`),
 
   // Books
   getBooks: (search = '') => request(`/admin/books${search ? `?search=${encodeURIComponent(search)}` : ''}`),

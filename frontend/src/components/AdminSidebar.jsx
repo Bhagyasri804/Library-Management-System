@@ -1,5 +1,5 @@
 import React from 'react';
-import { LayoutDashboard, BookText, Tags, Users } from 'lucide-react';
+import { LayoutDashboard, BookText, Tags, Users, Lightbulb } from 'lucide-react';
 
 export default function AdminSidebar({ activeTab, onSelectTab }) {
   const tabs = [
@@ -7,6 +7,7 @@ export default function AdminSidebar({ activeTab, onSelectTab }) {
     { id: 'books', label: 'Book Management', icon: BookText },
     { id: 'categories', label: 'Category Management', icon: Tags },
     { id: 'users', label: 'User Management', icon: Users },
+    { id: 'intelligence', label: 'Smart Library Intelligence', icon: Lightbulb },
   ];
 
   return (
