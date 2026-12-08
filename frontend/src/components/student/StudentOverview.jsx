@@ -57,6 +57,15 @@ export default function StudentOverview({ stats, loading, onNavigate }) {
     setDiscoveredCount((count) => count + 1);
   };
 
+  const localHour = new Date().getHours();
+  const timeGreeting = localHour >= 5 && localHour < 12
+    ? 'Good Morning'
+    : localHour < 17 && localHour >= 12
+      ? 'Good Afternoon'
+      : localHour < 21 && localHour >= 17
+        ? 'Good Evening'
+        : 'Good Night';
+
   if (loading) {
     return (
       <div className="section-container">
@@ -135,7 +144,7 @@ export default function StudentOverview({ stats, loading, onNavigate }) {
             </span>
             <CurrentDate className="current-date-light" />
             <h1 style={{ margin: '0.4rem 0', fontSize: '1.8rem', fontWeight: 700 }}>
-              Welcome back, {stats?.studentName || 'Student'}! 👋
+              {timeGreeting}, {stats?.studentName || 'Student'}! 👋
             </h1>
             <p style={{ margin: 0, opacity: 0.9, fontSize: '0.95rem' }}>
               Explore the library catalog, track your borrowed books, manage reservations, and check fines.
