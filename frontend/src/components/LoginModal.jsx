@@ -206,7 +206,7 @@ export default function LoginModal({ onLoginSuccess }) {
                   style={{ paddingLeft: '38px' }}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@library.com"
+                  placeholder="Enter your library email"
                 />
               </div>
             </div>
