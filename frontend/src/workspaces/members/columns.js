@@ -8,4 +8,5 @@ export const columns = [
   { key: "emailState", label: "Email format" },
   { key: "phoneState", label: "Phone format" },
   { key: "accountAge", label: "Account age (days)" },
+  { key: "contactCompleteness", label: "Contact completeness" },
 ];
