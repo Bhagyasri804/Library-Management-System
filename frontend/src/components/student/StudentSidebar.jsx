@@ -1,3 +1,4 @@
+import { workspaceTabs } from '../../workspaces/registry';
 import React from 'react';
 import { LayoutDashboard, BookOpen, BookMarked, Clock, DollarSign, Trophy, User } from 'lucide-react';
 
@@ -10,6 +11,7 @@ export default function StudentSidebar({ activeTab, onSelectTab }) {
     { id: 'fines', label: 'My Fines', icon: DollarSign },
     { id: 'challenges', label: 'Reading Challenge', icon: Trophy },
     { id: 'profile', label: 'My Profile', icon: User },
+    ...workspaceTabs('STUDENT').map(tab => ({ ...tab, icon: LayoutDashboard })),
   ];
 
   return (

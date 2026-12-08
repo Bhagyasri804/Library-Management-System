@@ -1,3 +1,4 @@
+import { WorkspaceView } from './workspaces/registry';
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import AdminSidebar from './components/AdminSidebar';
@@ -176,7 +177,8 @@ export default function App() {
         <div className="main-content">
           <StudentSidebar activeTab={studentTab} onSelectTab={setStudentTab} />
           <main className="content-area">
-            {studentTab === 'overview' && (
+            <WorkspaceView role="STUDENT" tab={studentTab} />
+              {studentTab === 'overview' && (
               <StudentOverview
                 stats={studentStats}
                 loading={loadingStats}
@@ -234,6 +236,7 @@ export default function App() {
           <>
             <LibrarianSidebar activeTab={librarianTab} onSelectTab={setLibrarianTab} />
             <main className="content-area">
+              <WorkspaceView role="LIBRARIAN" tab={librarianTab} />
               {librarianTab === 'overview' && (
                 <LibrarianOverview
                   stats={librarianStats}
@@ -271,6 +274,7 @@ export default function App() {
           <>
             <AdminSidebar activeTab={adminTab} onSelectTab={setAdminTab} />
             <main className="content-area">
+              <WorkspaceView role="ADMIN" tab={adminTab} />
               {adminTab === 'overview' && (
                 <DashboardOverview
                   stats={adminStats}
