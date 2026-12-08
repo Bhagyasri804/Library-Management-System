@@ -6,7 +6,7 @@ import Supplement from './Supplement';
 export default {
   id: 'circulation_workspace',
   title: "Circulation queue",
-  description: "Prioritize open loans and upcoming returns.",
+  description: "Prioritize returns by overdue duration, due date and borrower contact readiness.",
   roles: ['LIBRARIAN'],
   load, columns, filters, metrics, Supplement,
   details: row => columns.map(column => ({ label: column.label, value: row[column.key] })),
