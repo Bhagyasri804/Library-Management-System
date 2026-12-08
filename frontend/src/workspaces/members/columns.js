@@ -9,4 +9,5 @@ export const columns = [
   { key: "phoneState", label: "Phone format" },
   { key: "accountAge", label: "Account age (days)" },
   { key: "contactCompleteness", label: "Contact completeness" },
+  { key: "tenureBand", label: "Membership tenure" },
 ];

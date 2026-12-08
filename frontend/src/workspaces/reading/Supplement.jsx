@@ -2,6 +2,7 @@ import React from 'react';
 import Breakdown from '../Breakdown';
 
 const dimensions = [
+  { key: "lateDays", label: "Days past due", value: r => r.lateDays },
   { key: "chronology", label: "Loan chronology", value: r => r.chronology },
   { key: "month", label: "Issue month", value: r => r.issueMonth },
   { key: "timing", label: "Return timing", value: r => r.returnTiming },
@@ -10,6 +11,7 @@ const dimensions = [
 ];
 
 const reviewRules = [
+  { key: "review04", label: "Seven or more late days", match: r => r.lateDays !== null && r.lateDays >= 7, description: "Open or completed loans exceeding the due date by at least seven days." },
   { key: "review03", label: "Invalid loan chronology", match: r => r.chronology === 'Invalid', description: "Review future issue or return dates and dates in the wrong order." },
   { key: "late", label: "Returned late", match: r => r.returnTiming === 'Returned late', description: "Completed loans that exceeded their due dates." },
   { key: "open", label: "Currently overdue", match: r => r.returnTiming === 'Overdue', description: "Open loans that need to be returned." },

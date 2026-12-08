@@ -7,4 +7,5 @@ export const filters = () => [
   { id: "today", label: "Due today", match: r => r.daysLeft === 0 },
   { id: "contact", label: "Overdue without contact", match: r => r.overdueDuration > 0 && r.contactState === 'No contact' },
   { id: "review03", label: "Invalid loan dates", match: r => r.dateSequence === 'Invalid' },
+  { id: "review04", label: "Due this week", match: r => r.dueWindow === 'Next 7 days' },
 ];

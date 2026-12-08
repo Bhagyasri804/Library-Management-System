@@ -7,4 +7,5 @@ export const metrics = rows => [
   { label: "On-time returns", value: count(rows, r => r.returnTiming === 'Returned on time'), note: "Completed by due date" },
   { label: "Late returns", value: count(rows, r => r.returnTiming === 'Returned late'), note: "Completed after due date" },
   { label: "Invalid loan chronology", value: count(rows, r => r.chronology === 'Invalid'), note: "Review future issue or return dates and dates in the wrong order." },
+  { label: "Seven or more late days", value: count(rows, r => r.lateDays !== null && r.lateDays >= 7), note: "Open or completed loans exceeding the due date by at least seven days." },
 ];
