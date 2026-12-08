@@ -1,4 +1,5 @@
 export const columns = [
+  { key: "isbnCollision", label: "Duplicate ISBN" },
   { key: "title", label: "Title" },
   { key: "author", label: "Author" },
   { key: "isbn", label: "ISBN" },
