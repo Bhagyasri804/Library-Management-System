@@ -6,4 +6,5 @@ export const filters = () => [
   { id: "severe", label: "Overdue 14+ days", match: r => r.overdueDuration >= 14 },
   { id: "today", label: "Due today", match: r => r.daysLeft === 0 },
   { id: "contact", label: "Overdue without contact", match: r => r.overdueDuration > 0 && r.contactState === 'No contact' },
+  { id: "review03", label: "Invalid loan dates", match: r => r.dateSequence === 'Invalid' },
 ];
