@@ -78,6 +78,19 @@ export default function StudentOverview({ stats, loading, onNavigate }) {
     ? (copyTotals.available / copyTotals.total) * 100
     : 0;
   const availabilityProgress = Math.min(100, Math.max(0, availabilityPercentage));
+  const rawFeaturedAvailableCopies = featuredBook?.availableCopies;
+  const featuredAvailableCopies = Number(rawFeaturedAvailableCopies);
+  const hasValidFeaturedAvailability = rawFeaturedAvailableCopies !== null
+    && rawFeaturedAvailableCopies !== undefined
+    && rawFeaturedAvailableCopies !== ''
+    && Number.isFinite(featuredAvailableCopies)
+    && featuredAvailableCopies >= 0;
+  const featuredBookIsAvailable = hasValidFeaturedAvailability && featuredAvailableCopies > 0;
+  const featuredBookStockWarning = hasValidFeaturedAvailability && featuredAvailableCopies === 1
+    ? 'Almost Gone – Only 1 copy left!'
+    : hasValidFeaturedAvailability && featuredAvailableCopies === 2
+      ? 'Limited Stock – Only 2 copies left!'
+      : null;
 
   if (loading) {
     return (
@@ -249,10 +262,16 @@ export default function StudentOverview({ stats, loading, onNavigate }) {
                   </div>
                   <div>
                     <dt>Availability</dt>
-                    <dd className={featuredBook.availableCopies > 0 ? 'daily-book-available' : 'daily-book-unavailable'}>
-                      {featuredBook.availableCopies > 0 ? <CheckCircle2 size={15} /> : <AlertTriangle size={15} />}
-                      {featuredBook.availableCopies > 0 ? 'Available to borrow' : 'Currently unavailable'}
+                    <dd className={featuredBookIsAvailable ? 'daily-book-available' : 'daily-book-unavailable'}>
+                      {featuredBookIsAvailable ? <CheckCircle2 size={15} /> : <AlertTriangle size={15} />}
+                      {featuredBookIsAvailable ? 'Available to borrow' : 'Currently unavailable'}
                     </dd>
+                    {featuredBookStockWarning && (
+                      <p className="daily-book-stock-warning" role="status">
+                        <AlertTriangle size={14} aria-hidden="true" />
+                        <span>{featuredBookStockWarning}</span>
+                      </p>
+                    )}
                   </div>
                 </dl>
               </div>
