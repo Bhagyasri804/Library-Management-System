@@ -1,4 +1,5 @@
 export const columns = [
+  { key: "fineReview", label: "Fine review" },
   { key: "bookTitle", label: "Book" },
   { key: "studentName", label: "Student" },
   { key: "issueDate", label: "Issued" },

@@ -1,5 +1,6 @@
 import { number } from '../data';
 export const filters = () => [
+  { id: "review05", label: "Fine review", match: r => r.fineReview === "Check amount" },
   { id: "overdue", label: "Overdue", match: r => r.urgency === 'Overdue' },
   { id: "soon", label: "Due within 3 days", match: r => r.urgency === 'Due soon' },
   { id: "fine", label: "Has a fine", match: r => number(r.fineAmount) > 0 },
