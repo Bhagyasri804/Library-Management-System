@@ -182,6 +182,28 @@ export default function StudentOverview({ stats, loading, onNavigate }) {
         </div>
       </div>
 
+      {stats?.overdueBooksCount > 0 && (
+        <section className="overdue-books-banner" aria-labelledby="overdue-books-heading">
+          <span className="overdue-books-icon" aria-hidden="true">
+            <AlertTriangle size={22} />
+          </span>
+          <div className="overdue-books-message">
+            <h2 id="overdue-books-heading">Overdue books need your attention</h2>
+            <p>
+              You have {stats.overdueBooksCount} overdue {stats.overdueBooksCount === 1 ? 'book' : 'books'}.
+              Please return them as soon as possible.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn btn-secondary overdue-books-action"
+            onClick={() => onNavigate('borrowed')}
+          >
+            View Overdue Books
+          </button>
+        </section>
+      )}
+
       <section className="daily-book-card" aria-labelledby="daily-book-heading" aria-live="polite">
         <div className="daily-book-art" aria-hidden="true">
           <BookOpen size={42} strokeWidth={1.6} />

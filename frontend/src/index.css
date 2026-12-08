@@ -239,6 +239,50 @@ input, select, textarea {
   line-height: 1.2;
 }
 
+.overdue-books-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  margin-bottom: 24px;
+  border: 1px solid #fcd34d;
+  border-radius: var(--radius-lg);
+  background: var(--warning-light);
+  color: #92400e;
+}
+
+.overdue-books-icon {
+  display: flex;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.7);
+  color: #b45309;
+}
+
+.overdue-books-message {
+  min-width: 0;
+  flex: 1;
+}
+
+.overdue-books-message h2 {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.overdue-books-message p {
+  margin: 3px 0 0;
+  font-size: 0.85rem;
+}
+
+.overdue-books-action {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
 .daily-book-card {
   display: grid;
   grid-template-columns: 150px minmax(0, 1fr);
@@ -448,6 +492,15 @@ input, select, textarea {
 }
 
 @media (max-width: 640px) {
+  .overdue-books-banner {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .overdue-books-action {
+    width: 100%;
+  }
+
   .daily-book-card {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
