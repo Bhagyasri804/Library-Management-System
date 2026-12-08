@@ -4,4 +4,7 @@ export const filters = () => [
   { id: "open", label: "Not returned", match: r => !r.returnDate },
   { id: "late", label: "Overdue", match: r => !r.returnDate && r.daysLeft !== null && r.daysLeft < 0 },
   { id: "soon", label: "Due soon", match: r => !r.returnDate && r.daysLeft !== null && r.daysLeft >= 0 && r.daysLeft <= 3 },
+  { id: "returnedlate", label: "Returned late", match: r => r.returnTiming === 'Returned late' },
+  { id: "ontime", label: "Returned on time", match: r => r.returnTiming === 'Returned on time' },
+  { id: "longloan", label: "Loan duration 30+ days", match: r => r.loanDuration !== null && r.loanDuration >= 30 },
 ];
