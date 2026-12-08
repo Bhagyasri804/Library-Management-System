@@ -176,7 +176,7 @@ export default function App() {
         />
         <div className="main-content">
           <StudentSidebar activeTab={studentTab} onSelectTab={setStudentTab} />
-          <main className="content-area">
+          <main className="content-area" aria-label="Student portal content">
             <WorkspaceView role="STUDENT" tab={studentTab} />
               {studentTab === 'overview' && (
               <StudentOverview
