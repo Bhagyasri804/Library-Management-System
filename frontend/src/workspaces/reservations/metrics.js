@@ -1,5 +1,6 @@
 import { sum, count } from '../data';
 export const metrics = rows => [
+  { label: "Repeated pending request", value: rows.filter(r => r.repeatRequest === "Repeated pending").length, note: "Review multiple pending requests for the same ISBN." },
   { label: "Requests", value: rows.length, note: "Matching reservations" },
   { label: "Pending", value: count(rows, r => r.status === 'PENDING'), note: "Awaiting fulfillment" },
   { label: "Fulfilled", value: count(rows, r => r.status === 'FULFILLED'), note: "Completed reservations" },
