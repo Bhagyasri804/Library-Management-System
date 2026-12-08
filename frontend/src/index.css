@@ -389,6 +389,24 @@ input, select, textarea {
   color: var(--danger);
 }
 
+.daily-book-stock-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin: 6px 0 0;
+  padding: 5px 8px;
+  border-radius: var(--radius-md);
+  background: var(--warning-light);
+  color: #92400e;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.daily-book-stock-warning svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
 .daily-book-actions {
   display: flex;
   width: 100%;
