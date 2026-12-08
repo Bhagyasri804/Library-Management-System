@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../../services/api';
 import CopyIsbnButton from '../CopyIsbnButton';
-import { BookMarked, RefreshCw, AlertTriangle, Clock, CheckCircle2 } from 'lucide-react';
+import { BookCheck, BookMarked, CheckCircle2, Clock, Clock3, RefreshCw, AlertTriangle } from 'lucide-react';
 
 const getDueDateUrgency = (dueDate) => {
   if (typeof dueDate !== 'string') return null;
@@ -61,6 +61,21 @@ export default function StudentBorrowedBooks() {
     if (filter === 'RETURNED') return item.status === 'RETURNED';
     return true;
   });
+  const borrowingInsights = borrowedBooks.reduce((summary, record) => {
+    if (record.status === 'RETURNED') {
+      summary.returnedBooks += 1;
+      if (Number(record.fineAmount ?? 0) <= 0) summary.onTimeReturns += 1;
+    } else if (record.status === 'ISSUED') {
+      summary.activeLoans += 1;
+    }
+    return summary;
+  }, { returnedBooks: 0, activeLoans: 0, onTimeReturns: 0 });
+  const insightCards = [
+    { label: 'Total Records', value: borrowedBooks.length, Icon: BookMarked },
+    { label: 'Returned Books', value: borrowingInsights.returnedBooks, Icon: BookCheck },
+    { label: 'Active Loans', value: borrowingInsights.activeLoans, Icon: Clock3 },
+    { label: 'On-time Returns', value: borrowingInsights.onTimeReturns, Icon: CheckCircle2 },
+  ];
 
   return (
     <div className="section-container">
@@ -86,6 +101,18 @@ export default function StudentBorrowedBooks() {
           <span>{errorMessage}</span>
         </div>
       )}
+
+      <section className="borrowing-insights" aria-label="Borrowing history insights">
+        {insightCards.map(({ label, value, Icon }) => (
+          <article className="borrowing-insight-card" key={label}>
+            <span className="borrowing-insight-icon" aria-hidden="true"><Icon size={20} /></span>
+            <div>
+              <strong>{value}</strong>
+              <span>{label}</span>
+            </div>
+          </article>
+        ))}
+      </section>
 
       {/* Filter Tabs */}
       <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.25rem' }}>
