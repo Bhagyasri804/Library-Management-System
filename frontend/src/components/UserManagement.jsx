@@ -271,7 +271,7 @@ export default function UserManagement({ onActionCompleted }) {
                     className="form-input"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="e.g. librarian@library.com"
+                    placeholder="Enter librarian email address"
                   />
                 </div>
 
