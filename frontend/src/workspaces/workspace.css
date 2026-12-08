@@ -35,3 +35,7 @@
 .ws-column-controls fieldset { display: flex; flex-wrap: wrap; gap: 0.75rem; border: 1px solid #cbd5e1; padding: 1rem; border-radius: 0.5rem; }
 .ws-column-controls label { display: inline-flex; align-items: center; gap: 0.4rem; }
 .ws-column-controls input { width: auto; margin: 0; }
+
+.ws-pages input { width: 4.5rem; padding: 0.35rem; border: 1px solid #aab5c4; border-radius: 0.35rem; }
+.ws-pages label { display: flex; align-items: center; gap: 0.5rem; }
+.ws-pages input:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }

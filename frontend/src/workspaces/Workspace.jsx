@@ -26,6 +26,7 @@ export default function Workspace({ config }) {
   }, [rows, search, filter, sort, config]);
   const pages = Math.max(1, Math.ceil(filtered.length / size));
   const activePage = Math.min(page, pages - 1);
+  const pageRows = filtered.slice(activePage * size, (activePage + 1) * size);
   const detail = rows.find(row => row.id === selected);
   const changeSort = key => { setSort(old => ({ key, direction: old.key === key ? -old.direction : 1 })); setPage(0); };
   return <section className="ws-panel">
@@ -39,6 +40,7 @@ export default function Workspace({ config }) {
       <label>Page size<select value={size} onChange={event => { setSize(Number(event.target.value)); setPage(0); }}><option>15</option><option>30</option><option>60</option></select></label>
       <button type="button" onClick={() => { setSearch(''); setFilter('all'); setPage(0); }}>Clear filters</button>
       <button type="button" disabled={!filtered.length || loading || Boolean(error)} onClick={() => exportCsv(config.id, visibleColumns, filtered)}>Export CSV</button>
+      <button type="button" disabled={!pageRows.length || loading || Boolean(error)} onClick={() => exportCsv(config.id + "-page-" + (activePage + 1), visibleColumns, pageRows)}>Export current page</button>
     </div>
     <div className="ws-column-controls">
       <button type="button" aria-expanded={showColumns} onClick={() => setShowColumns(value => !value)}>Choose columns ({visibleColumns.length})</button>
@@ -49,8 +51,8 @@ export default function Workspace({ config }) {
     </div>
     {config.reviewField && <p>Review indicator: {config.columns.find(column => column.key === config.reviewField)?.label}</p>}
     <p aria-live="polite">{filtered.length} of {rows.length} records</p>
-    <RecordTable rows={filtered.slice(activePage * size, (activePage + 1) * size)} columns={visibleColumns} sort={sort} onSort={changeSort} onSelect={setSelected} />
-    <nav className="ws-pages" aria-label="Record pages"><button disabled={!activePage} onClick={() => setPage(activePage - 1)}>Previous</button><span>Page {activePage + 1} of {pages}</span><button disabled={activePage + 1 >= pages} onClick={() => setPage(activePage + 1)}>Next</button></nav>
+    <RecordTable rows={pageRows} columns={visibleColumns} sort={sort} onSort={changeSort} onSelect={setSelected} />
+    <nav className="ws-pages" aria-label="Record pages"><button disabled={!activePage} onClick={() => setPage(activePage - 1)}>Previous</button><label>Page <input aria-label="Jump to page" type="number" min={1} max={pages} value={activePage + 1} onChange={event => { const value = Number(event.target.value); if (Number.isInteger(value) && value >= 1 && value <= pages) setPage(value - 1); }} /> of {pages}</label><button disabled={activePage + 1 >= pages} onClick={() => setPage(activePage + 1)}>Next</button></nav>
     {detail && <aside className="ws-detail"><header><h3>Record details</h3><button onClick={() => setSelected(null)}>Close</button></header><dl>{config.details(detail).map(item => <React.Fragment key={item.label}><dt>{item.label}</dt><dd>{String(item.value ?? '—')}</dd></React.Fragment>)}</dl></aside>}
     {config.Supplement && <config.Supplement rows={filtered} />}
   </section>;
