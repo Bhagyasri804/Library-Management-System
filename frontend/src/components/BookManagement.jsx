@@ -166,7 +166,7 @@ export default function BookManagement({ onActionCompleted }) {
           <table className="data-table">
             <thead>
               <tr>
-                <th>Title & Author</th>
+                <th>Book Title & Author</th>
                 <th>ISBN</th>
                 <th>Category</th>
                 <th style={{ textAlign: 'center' }}>Total</th>
