@@ -6,4 +6,5 @@ export const metrics = rows => [
   { label: "Long wait", value: count(rows, r => r.status === 'PENDING' && r.age >= 7), note: "Pending at least seven days" },
   { label: "Pending 14+ days", value: count(rows, r => r.status === 'PENDING' && r.age !== null && r.age >= 14), note: "Long-running requests" },
   { label: "Date issues", value: count(rows, r => r.dateState === 'Check request date'), note: "Missing, invalid or future dates" },
+  { label: "Pending for 30 days", value: count(rows, r => r.requestPriority === 'Review'), note: "Review personal requests pending for at least 30 days; this does not determine queue position." },
 ];
