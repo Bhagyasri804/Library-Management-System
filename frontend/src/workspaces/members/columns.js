@@ -1,4 +1,5 @@
 export const columns = [
+  { key: "emailCollision", label: "Repeated email" },
   { key: "fullName", label: "Name" },
   { key: "email", label: "Email" },
   { key: "phoneNumber", label: "Phone" },
