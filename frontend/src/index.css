@@ -1092,6 +1092,84 @@ input, select, textarea {
   margin-bottom: 30px;
 }
 
+.reading-streak-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  padding: 15px 18px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(110deg, var(--warning-light), var(--bg-card) 72%);
+}
+
+.reading-streak-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+}
+
+.reading-streak-metric {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.reading-streak-icon {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.reading-streak-icon-longest {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.reading-streak-metric > div {
+  display: grid;
+}
+
+.reading-streak-metric > div span {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.reading-streak-metric strong {
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+.reading-streak-message {
+  flex: 1 1 220px;
+  margin: 0;
+  color: var(--primary-hover);
+  font-size: 0.83rem;
+  text-align: right;
+}
+
+.reading-streak-storage-error {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.78rem;
+}
+
+.reading-streak-local-note {
+  flex-basis: 100%;
+  margin: -8px 0 0;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
 .personal-borrowing-summary {
   display: flex;
   align-items: flex-start;
@@ -1557,6 +1635,15 @@ input, select, textarea {
 @media (max-width: 760px) {
   .challenge-create-form {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .reading-streak-summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .reading-streak-message {
+    text-align: left;
   }
 
   .challenge-create-button {
