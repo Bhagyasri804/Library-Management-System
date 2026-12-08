@@ -1,5 +1,6 @@
 import { number } from '../data';
 export const filters = () => [
+  { id: "review05", label: "Repeated email", match: r => r.emailCollision === "Repeated email" },
   { id: "inactive", label: "Inactive", match: r => !r.active },
   { id: "student", label: "Students", match: r => r.role === 'STUDENT' },
   { id: "librarian", label: "Librarians", match: r => r.role === 'LIBRARIAN' },
