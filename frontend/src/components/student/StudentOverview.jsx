@@ -66,6 +66,19 @@ export default function StudentOverview({ stats, loading, onNavigate }) {
         ? 'Good Evening'
         : 'Good Night';
 
+  const copyTotals = books.reduce((totals, book) => {
+    const total = Number(book.totalCopies);
+    const available = Number(book.availableCopies);
+    totals.total += Number.isFinite(total) ? total : 0;
+    totals.available += Number.isFinite(available) ? available : 0;
+    return totals;
+  }, { total: 0, available: 0 });
+  const borrowedCopies = copyTotals.total - copyTotals.available;
+  const availabilityPercentage = copyTotals.total > 0
+    ? (copyTotals.available / copyTotals.total) * 100
+    : 0;
+  const availabilityProgress = Math.min(100, Math.max(0, availabilityPercentage));
+
   if (loading) {
     return (
       <div className="section-container">
@@ -237,6 +250,29 @@ export default function StudentOverview({ stats, loading, onNavigate }) {
               </div>
             </>
           )}
+        </div>
+      </section>
+
+      <section className="card library-availability-overview" aria-labelledby="library-availability-heading">
+        <div className="library-availability-heading">
+          <h2 id="library-availability-heading">Library Availability Overview</h2>
+        </div>
+        <div className="library-availability-metrics">
+          <div><span>Total Copies</span><strong>{copyTotals.total}</strong></div>
+          <div><span>Available Copies</span><strong>{copyTotals.available}</strong></div>
+          <div><span>Borrowed Copies</span><strong>{borrowedCopies}</strong></div>
+          <div><span>Availability Percentage</span><strong>{availabilityPercentage.toFixed(1)}%</strong></div>
+        </div>
+        <div
+          className="library-availability-progress"
+          role="progressbar"
+          aria-label="Library copy availability"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow={availabilityProgress}
+          aria-valuetext={`${availabilityPercentage.toFixed(1)}% of copies available`}
+        >
+          <div className="library-availability-progress-fill" style={{ width: `${availabilityProgress}%` }} />
         </div>
       </section>
 
