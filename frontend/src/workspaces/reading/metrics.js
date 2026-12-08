@@ -4,4 +4,6 @@ export const metrics = rows => [
   { label: "Returned", value: count(rows, r => Boolean(r.returnDate)), note: "Completed loans" },
   { label: "Open", value: count(rows, r => !r.returnDate), note: "Not yet returned" },
   { label: "Fines", value: '$' + sum(rows, 'fineAmount').toFixed(2), note: "Reported penalties" },
+  { label: "On-time returns", value: count(rows, r => r.returnTiming === 'Returned on time'), note: "Completed by due date" },
+  { label: "Late returns", value: count(rows, r => r.returnTiming === 'Returned late'), note: "Completed after due date" },
 ];
