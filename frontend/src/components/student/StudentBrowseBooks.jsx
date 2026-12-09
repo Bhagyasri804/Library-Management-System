@@ -161,7 +161,11 @@ export default function StudentBrowseBooks({ onActionCompleted }) {
             wrapperStyle={{ flex: 1, minWidth: '260px' }}
           />
           <div style={{ flex: '1 1 180px', minWidth: 0 }}>
+            <label className="sr-only" htmlFor="book-category-filter">
+              Filter by category
+            </label>
             <select
+              id="book-category-filter"
               className="input-field"
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
