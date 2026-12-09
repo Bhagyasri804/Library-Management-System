@@ -182,7 +182,13 @@ export default function StudentBorrowedBooks() {
         ) : filteredBooks.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '3rem', color: '#64748b' }}>
             <BookMarked size={44} style={{ color: '#cbd5e1', marginBottom: '1rem' }} />
-            <p style={{ fontWeight: 600, fontSize: '1.1rem' }}>No borrowed books found</p>
+            <p style={{ fontWeight: 600, fontSize: '1.1rem' }}>
+  {filter === 'ISSUED'
+    ? 'No currently borrowed books'
+    : filter === 'RETURNED'
+      ? 'No returned books yet'
+      : 'No borrowed books found'}
+</p>
             <p style={{ fontSize: '0.9rem', color: '#94a3b8' }}>
               {filter !== 'ALL' ? 'No records match this filter.' : 'You have not borrowed any books from the library yet.'}
             </p>
