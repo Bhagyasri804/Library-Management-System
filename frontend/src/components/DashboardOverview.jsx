@@ -109,7 +109,7 @@ export default function DashboardOverview({ stats, loading, onNavigate }) {
           </p>
           <button className="btn btn-primary btn-sm" onClick={() => onNavigate('books')}>
             <span>Go to Books</span>
-            <ArrowRight size={16} />
+            <ArrowRight size={16} aria-hidden="true" />
           </button>
         </div>
 
@@ -120,7 +120,7 @@ export default function DashboardOverview({ stats, loading, onNavigate }) {
           </p>
           <button className="btn btn-primary btn-sm" onClick={() => onNavigate('users')}>
             <span>Go to Users</span>
-            <ArrowRight size={16} />
+            <ArrowRight size={16} aria-hidden="true" />
           </button>
         </div>
       </div>
