@@ -211,7 +211,7 @@ export default function StudentBrowseBooks({ onActionCompleted }) {
               Favourites ({favoriteBookIds.length})
             </button>
           </div>
-          <div className="book-browser-count" aria-live="polite">
+          <div className="book-browser-count" role="status" aria-live="polite">
             {bookFilter === 'FAVOURITES'
               ? `Showing ${displayedBooks.length} of ${favoriteBookIds.length} favourite book${favoriteBookIds.length === 1 ? '' : 's'}`
               : displayedBooks.length === 0
